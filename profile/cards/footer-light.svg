@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="124" viewBox="0 0 1280 124" role="img" aria-label="git push origin main — Everything up-to-date">
+  <title>git push origin main — Everything up-to-date</title>
+  <style><![CDATA[
+
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url('data:font/woff2;base64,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') format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url('data:font/woff2;base64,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') format('woff2');}
+    text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+  
+
+      .fb0 { animation: fbFill0 12s ease-out infinite; }
+      @keyframes fbFill0 {
+        0%, 3% { fill: #F1E2DD; }
+        6%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb1 { animation: fbFill1 12s ease-out infinite; }
+      @keyframes fbFill1 {
+        0%, 3.42% { fill: #F1E2DD; }
+        6.42%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb2 { animation: fbFill2 12s ease-out infinite; }
+      @keyframes fbFill2 {
+        0%, 3.83% { fill: #F1E2DD; }
+        6.83%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb3 { animation: fbFill3 12s ease-out infinite; }
+      @keyframes fbFill3 {
+        0%, 4.25% { fill: #F1E2DD; }
+        7.25%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb4 { animation: fbFill4 12s ease-out infinite; }
+      @keyframes fbFill4 {
+        0%, 4.67% { fill: #F1E2DD; }
+        7.67%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb5 { animation: fbFill5 12s ease-out infinite; }
+      @keyframes fbFill5 {
+        0%, 5.08% { fill: #F1E2DD; }
+        8.08%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb6 { animation: fbFill6 12s ease-out infinite; }
+      @keyframes fbFill6 {
+        0%, 5.5% { fill: #F1E2DD; }
+        8.5%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb7 { animation: fbFill7 12s ease-out infinite; }
+      @keyframes fbFill7 {
+        0%, 5.92% { fill: #F1E2DD; }
+        8.92%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb8 { animation: fbFill8 12s ease-out infinite; }
+      @keyframes fbFill8 {
+        0%, 6.33% { fill: #F1E2DD; }
+        9.33%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb9 { animation: fbFill9 12s ease-out infinite; }
+      @keyframes fbFill9 {
+        0%, 6.75% { fill: #F1E2DD; }
+        9.75%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb10 { animation: fbFill10 12s ease-out infinite; }
+      @keyframes fbFill10 {
+        0%, 7.17% { fill: #F1E2DD; }
+        10.17%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb11 { animation: fbFill11 12s ease-out infinite; }
+      @keyframes fbFill11 {
+        0%, 7.58% { fill: #F1E2DD; }
+        10.58%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb12 { animation: fbFill12 12s ease-out infinite; }
+      @keyframes fbFill12 {
+        0%, 8% { fill: #F1E2DD; }
+        11%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb13 { animation: fbFill13 12s ease-out infinite; }
+      @keyframes fbFill13 {
+        0%, 8.42% { fill: #F1E2DD; }
+        11.42%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb14 { animation: fbFill14 12s ease-out infinite; }
+      @keyframes fbFill14 {
+        0%, 8.83% { fill: #F1E2DD; }
+        11.83%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb15 { animation: fbFill15 12s ease-out infinite; }
+      @keyframes fbFill15 {
+        0%, 9.25% { fill: #F1E2DD; }
+        12.25%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb16 { animation: fbFill16 12s ease-out infinite; }
+      @keyframes fbFill16 {
+        0%, 9.67% { fill: #F1E2DD; }
+        12.67%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb17 { animation: fbFill17 12s ease-out infinite; }
+      @keyframes fbFill17 {
+        0%, 10.08% { fill: #F1E2DD; }
+        13.08%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb18 { animation: fbFill18 12s ease-out infinite; }
+      @keyframes fbFill18 {
+        0%, 10.5% { fill: #F1E2DD; }
+        13.5%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb19 { animation: fbFill19 12s ease-out infinite; }
+      @keyframes fbFill19 {
+        0%, 10.92% { fill: #F1E2DD; }
+        13.92%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb20 { animation: fbFill20 12s ease-out infinite; }
+      @keyframes fbFill20 {
+        0%, 11.33% { fill: #F1E2DD; }
+        14.33%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb21 { animation: fbFill21 12s ease-out infinite; }
+      @keyframes fbFill21 {
+        0%, 11.75% { fill: #F1E2DD; }
+        14.75%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb22 { animation: fbFill22 12s ease-out infinite; }
+      @keyframes fbFill22 {
+        0%, 12.17% { fill: #F1E2DD; }
+        15.17%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb23 { animation: fbFill23 12s ease-out infinite; }
+      @keyframes fbFill23 {
+        0%, 12.58% { fill: #F1E2DD; }
+        15.58%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb24 { animation: fbFill24 12s ease-out infinite; }
+      @keyframes fbFill24 {
+        0%, 13% { fill: #F1E2DD; }
+        16%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb25 { animation: fbFill25 12s ease-out infinite; }
+      @keyframes fbFill25 {
+        0%, 13.42% { fill: #F1E2DD; }
+        16.42%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb26 { animation: fbFill26 12s ease-out infinite; }
+      @keyframes fbFill26 {
+        0%, 13.83% { fill: #F1E2DD; }
+        16.83%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb27 { animation: fbFill27 12s ease-out infinite; }
+      @keyframes fbFill27 {
+        0%, 14.25% { fill: #F1E2DD; }
+        17.25%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb28 { animation: fbFill28 12s ease-out infinite; }
+      @keyframes fbFill28 {
+        0%, 14.67% { fill: #F1E2DD; }
+        17.67%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb29 { animation: fbFill29 12s ease-out infinite; }
+      @keyframes fbFill29 {
+        0%, 15.08% { fill: #F1E2DD; }
+        18.08%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb30 { animation: fbFill30 12s ease-out infinite; }
+      @keyframes fbFill30 {
+        0%, 15.5% { fill: #F1E2DD; }
+        18.5%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb31 { animation: fbFill31 12s ease-out infinite; }
+      @keyframes fbFill31 {
+        0%, 15.92% { fill: #F1E2DD; }
+        18.92%, 89% { fill: #F08A80; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb32 { animation: fbFill32 12s ease-out infinite; }
+      @keyframes fbFill32 {
+        0%, 16.33% { fill: #F1E2DD; }
+        19.33%, 89% { fill: #E1141A; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb33 { animation: fbFill33 12s ease-out infinite; }
+      @keyframes fbFill33 {
+        0%, 16.75% { fill: #F1E2DD; }
+        19.75%, 89% { fill: #E1141A; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb34 { animation: fbFill34 12s ease-out infinite; }
+      @keyframes fbFill34 {
+        0%, 17.17% { fill: #F1E2DD; }
+        20.17%, 89% { fill: #E1141A; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb35 { animation: fbFill35 12s ease-out infinite; }
+      @keyframes fbFill35 {
+        0%, 17.58% { fill: #F1E2DD; }
+        20.58%, 89% { fill: #E1141A; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb36 { animation: fbFill36 12s ease-out infinite; }
+      @keyframes fbFill36 {
+        0%, 18% { fill: #F1E2DD; }
+        21%, 89% { fill: #E1141A; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb37 { animation: fbFill37 12s ease-out infinite; }
+      @keyframes fbFill37 {
+        0%, 18.42% { fill: #F1E2DD; }
+        21.42%, 89% { fill: #E1141A; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb38 { animation: fbFill38 12s ease-out infinite; }
+      @keyframes fbFill38 {
+        0%, 18.83% { fill: #F1E2DD; }
+        21.83%, 89% { fill: #E1141A; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb39 { animation: fbFill39 12s ease-out infinite; }
+      @keyframes fbFill39 {
+        0%, 19.25% { fill: #F1E2DD; }
+        22.25%, 89% { fill: #E1141A; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb40 { animation: fbFill40 12s ease-out infinite; }
+      @keyframes fbFill40 {
+        0%, 19.67% { fill: #F1E2DD; }
+        22.67%, 89% { fill: #E1141A; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb41 { animation: fbFill41 12s ease-out infinite; }
+      @keyframes fbFill41 {
+        0%, 20.08% { fill: #F1E2DD; }
+        23.08%, 89% { fill: #E1141A; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb42 { animation: fbFill42 12s ease-out infinite; }
+      @keyframes fbFill42 {
+        0%, 20.5% { fill: #F1E2DD; }
+        23.5%, 89% { fill: #9A0B10; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb43 { animation: fbFill43 12s ease-out infinite; }
+      @keyframes fbFill43 {
+        0%, 20.92% { fill: #F1E2DD; }
+        23.92%, 89% { fill: #9A0B10; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb44 { animation: fbFill44 12s ease-out infinite; }
+      @keyframes fbFill44 {
+        0%, 21.33% { fill: #F1E2DD; }
+        24.33%, 89% { fill: #9A0B10; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb45 { animation: fbFill45 12s ease-out infinite; }
+      @keyframes fbFill45 {
+        0%, 21.75% { fill: #F1E2DD; }
+        24.75%, 89% { fill: #9A0B10; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb46 { animation: fbFill46 12s ease-out infinite; }
+      @keyframes fbFill46 {
+        0%, 22.17% { fill: #F1E2DD; }
+        25.17%, 89% { fill: #9A0B10; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+      .fb47 { animation: fbFill47 12s ease-out infinite; }
+      @keyframes fbFill47 {
+        0%, 22.58% { fill: #F1E2DD; }
+        25.58%, 89% { fill: #9A0B10; }
+        94%, 100% { fill: #F1E2DD; }
+      }
+    
+
+    .upToDate { animation: utdIn 12s ease-out infinite; }
+    @keyframes utdIn {
+      0%, 24% { opacity: 0; transform: translateY(4px); }
+      29%, 89% { opacity: 1; transform: translateY(0); }
+      94%, 100% { opacity: 0; transform: translateY(4px); }
+    }
+  
+  ]]></style>
+  <rect x="1" y="1" width="1278" height="122" rx="14" ry="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
+  
+    <text x="36" y="38" font-size="15" font-weight="700" fill="#E1141A">$</text>
+    <text x="54" y="38" font-size="15" font-weight="700" fill="#1E0B0C">git push origin main</text>
+
+    <g class="upToDate">
+      <rect x="1052" y="27" width="10" height="10" rx="2.5" fill="#E1141A"/>
+      <text x="1244" y="37" text-anchor="end" font-size="14" font-weight="700" fill="#7A5E5A">Everything up-to-date</text>
+    </g>
+
+    <g><rect class="fb0" x="36.0" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb1" x="61.2" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb2" x="86.4" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb3" x="111.6" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb4" x="136.8" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb5" x="162.0" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb6" x="187.2" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb7" x="212.4" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb8" x="237.6" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb9" x="262.8" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb10" x="288.0" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb11" x="313.2" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb12" x="338.4" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb13" x="363.6" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb14" x="388.8" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb15" x="414.0" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb16" x="439.2" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb17" x="464.4" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb18" x="489.6" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb19" x="514.8" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb20" x="540.0" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb21" x="565.2" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb22" x="590.4" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb23" x="615.6" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb24" x="640.8" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb25" x="666.0" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb26" x="691.2" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb27" x="716.4" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb28" x="741.6" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb29" x="766.8" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb30" x="792.0" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb31" x="817.2" y="58" width="19" height="19" rx="3.5" fill="#F08A80"/><rect class="fb32" x="842.4" y="58" width="19" height="19" rx="3.5" fill="#E1141A"/><rect class="fb33" x="867.6" y="58" width="19" height="19" rx="3.5" fill="#E1141A"/><rect class="fb34" x="892.8" y="58" width="19" height="19" rx="3.5" fill="#E1141A"/><rect class="fb35" x="918.0" y="58" width="19" height="19" rx="3.5" fill="#E1141A"/><rect class="fb36" x="943.2" y="58" width="19" height="19" rx="3.5" fill="#E1141A"/><rect class="fb37" x="968.4" y="58" width="19" height="19" rx="3.5" fill="#E1141A"/><rect class="fb38" x="993.6" y="58" width="19" height="19" rx="3.5" fill="#E1141A"/><rect class="fb39" x="1018.8" y="58" width="19" height="19" rx="3.5" fill="#E1141A"/><rect class="fb40" x="1044.0" y="58" width="19" height="19" rx="3.5" fill="#E1141A"/><rect class="fb41" x="1069.2" y="58" width="19" height="19" rx="3.5" fill="#E1141A"/><rect class="fb42" x="1094.4" y="58" width="19" height="19" rx="3.5" fill="#9A0B10"/><rect class="fb43" x="1119.6" y="58" width="19" height="19" rx="3.5" fill="#9A0B10"/><rect class="fb44" x="1144.8" y="58" width="19" height="19" rx="3.5" fill="#9A0B10"/><rect class="fb45" x="1170.0" y="58" width="19" height="19" rx="3.5" fill="#9A0B10"/><rect class="fb46" x="1195.2" y="58" width="19" height="19" rx="3.5" fill="#9A0B10"/><rect class="fb47" x="1220.4" y="58" width="19" height="19" rx="3.5" fill="#9A0B10"/></g>
+  
+</svg>

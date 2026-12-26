@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="305" height="88" viewBox="0 0 305 88" role="img" aria-label="Email — Email me">
+  <title>Email — Email me</title>
+  <style><![CDATA[
+
+    @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url('data:font/woff2;base64,d09GMgABAAAAAAQQABAAAAAACCgAAAO0AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhxaBmA/U1RBVF4AXBEICoQ4g1wLGAABNgIkAywEIAWEPgcgDAcbnAbInoWxe6LEVuTUxeJjfrOg4+FJL/7PnWSVebK/rHb3V3AtVRArkfn/93MX1zR5E5X/tyHibyJWIna6S2gWqicOlUaj/8v8C6eUpurfn6r/WQBznocRCQU0Yrngx2TjstG17FO3Fagl78XaTS1tLi3BWqkl6zC9hMG49CICfQBJEkqhqSUEKmNQVGy+5cgM1CuhBgKVJUiVPdvR8Tgbh1bE7rsOI2j8VTpmbBDHn+SJQj2CfcqE9n6QaD2rTHvHJRqk89IY2I5tgTiQMjaARIcjD39o200AHjNBrPj3/1cp/o05E6Diqg/eIE1Lb2OCGiG0JQxRhSkqzzoqmK3AMafjaEV/YZpetQohxQCAQIEUZVxCegipvDEOBPEESChWNgJ/t9rWQD9tSdMELphPSKwGItGM+isP1dfUV9aXuUoBiZvU9AcZDAM6uAHPYQQwBICQpJrgvGBRn7F5VFX1n9EnN/rqA5B0vT3Oez16b+QcvZer814dU73xRj7/NamKanj31T3PfyOiOu9F3ZcOGeO9Hpx2Nb5GH93XFPvC+Pzqq/tF7/VpjfTNkQtW6puyviNpzpTdh3OWG34wovfKstGiPCNRTVXRu6U676aG4857JHqPWnf3sO5Dh799ve2+Z+zCr9puV/jv7HXYwsioZ372bPnilxULCT65VL/ladPz6zE8U14ItX2/Zn+Xts8+aVOOncxdKJL+mN3ZeLBKvWbb3bBkFepEobBqx3MaUXBa1H+HT73K5qdP8EgOYXdZLYSLoNbYY9fHs9+1fPV+Cgv6OTyX7FdffbCNOYeud0VOGyc7X+c1Zs1TOKyHs6ZLOUK1ftS+t9t1k54eM/pn0vVbXzf50zFjHtgPzT5n4i5U2hSDMUWjTkLlNDVoqvrLmRXsAdLsoqMOCaRl5c7JWQe1rfmtXRRfwjsv3xjY/e0Xf/5rpdlp7+JjNCUQPHc37d3DffwYFZxiTntbkuAFQmoWaEB+EuAzgexSbXdprrNfISE7TyHKDh7yZ45hjC9M+nkeC2tsYmkOPzaMMiI0zcIUBX0Mw1I/z2N/fVSvPEAjdpUQg8UNysKiQjzm+YQEBGUN8ckipWEhcRmjEuISJKb4BOREYWlzfNIyQn1FREnqT1JQzHcQl0CdM6bIZAjJZPfu0uA7tjskJJWk71hGlOS+j8zUwDfEmQ+ZkJYQ5uORhRBysoIS0qMM/ppsVlKGkcwNAkK9b5LjJuWRECPbYVTZfWOBKo62OkogtN4X9W4rLwQAAAA=') format('woff2');}
+@font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:700;src:url('data:font/woff2;base64,d09GMgABAAAAAAQUABAAAAAACBgAAAO4AAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhwbHhxaBmA/U1RBVEwAXBEICoQ0g1kLGAABNgIkAywEIAWERgcgDAcbjwZRVFAGkH2VYMOh1g72ItyYST9lTzOD1mM1s3Awf9jaA8V34+H5/f239rnvAxpAiUxiBeOEDlUxJKtSFdDSmuZKJAxGlkG1AwD3hOkDKTuvd7Xfb/cr3PISYqaXGO4PoZom9azamA7h4n43tozDwL3+B/CHnf+FZRenat4CmPM8BjwXCmjEcqHVtXRZaWxb0wpUg15pT62NDdQrWE0rLh3GLi/yRQRKAUkSckK+AiFQrFUDGz/x/h0KcvAfCBQb4ihVMR632rehhpg14w6VfpXiDkNi1VrBhAIC04QIhdNBUrPDc2leOiOPtD7NA6Z57WOJWUaDRBGdH/7iqQPggg6s/vn3RvYn3Dpge55/krqlR+ggK4RCCbVS6CK1bqnqMyw/zmQVQq2MTEhRCRBIEPnpDGkeSO9AQoZaaYFaGZOBcoWSfB1c4Eg01iNJmC3+v3TGPrvtkIQFRAz/TwUoAfW2DYcKr6IRqG3oThJnCYsSDCttK2kuLq7oUVqSV6YUOHRyvvhA/kmE/IGJOyP2+Umad0gMmevUW4HmE5GJc5i6rxYfH4i8LP4d6MDUc7DHrSm9vZUif2HiCRQSkpyhJCOQGqpKimLqgghIaXmc+Gu/vkFk5IsmJudbTGzEtYpL5FfqfV3A1HnRz2F76KVRm9FHaDv8a+dXF6dltxbWzng6hbk752aMaKUPl1bW99UV9A9X6YWEFydal/vH+LvGTjv82jmmgZt2QqN/UFW0iLZl5EmIb4jdTW2uY8hIoEtY66iUMJKnG2cRXBYQMB6s/4eQ1nMdu95tub/VA1MBWa7uWf5H293uThY2Fmvd4OfQkKKPHoHObl6J4Vk2N/yUrr6hqdHLHXOmE4YGs2ZzJXNm44aG7SgTXLnDobX1oQP/ti+pmyzyFVdrHUswHaR+WbVyPoY0LPfr+pL1yorhXwvl2Qt4fOvwdnj86Mann2Es08LsFfIlENxtV5pXQb6qAUYPlKR5fi34hg1csu+hDotvAjwSKLFNoSPyh1ktk1BivUzkinAmRBha/WNS7h5mhvvDnD5szNPsnc7XS48RlGqH+QrVY4VSxb9YpRJmIBaO7YaPY9IIjohJ9EWiUah8tyS+IxdHY/M8IDYy9EqiCJg4rk8Sl0dDbGhmZGZq2t2JHBcaOzSVvVtH+8lLE9VPWHiGnCTcLYbQzMRyo/cMSDUs+UjPXEQnEfjQQcCnIi4P6lD5fCeenbExhabycwHeiIBYxhPUO96uvytNl/Y/MyAkn4j/L7cJAAAA') format('woff2');}
+    text { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; }
+    }
+  
+
+      .ld0 { animation: ldPop0 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes ldPop0 {
+        0%, 10% { opacity: 0.25; transform: scale(0.45); }
+        15%, 89% { opacity: 1; transform: scale(1); }
+        94%, 100% { opacity: 0.25; transform: scale(0.45); }
+      }
+    
+
+      .ld1 { animation: ldPop1 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes ldPop1 {
+        0%, 13% { opacity: 0.25; transform: scale(0.45); }
+        18%, 89% { opacity: 1; transform: scale(1); }
+        94%, 100% { opacity: 0.25; transform: scale(0.45); }
+      }
+    
+
+      .ld2 { animation: ldPop2 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes ldPop2 {
+        0%, 16% { opacity: 0.25; transform: scale(0.45); }
+        21%, 89% { opacity: 1; transform: scale(1); }
+        94%, 100% { opacity: 0.25; transform: scale(0.45); }
+      }
+    
+  ]]></style>
+  <rect x="1" y="1" width="303" height="86" rx="14" ry="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
+  
+    <rect x="18" y="18" width="52" height="52" rx="10" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1.2"/>
+    <g transform="translate(31 31) scale(1.0833)">
+    <g fill="none" stroke="#1E0B0C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="5" width="18" height="14" rx="2.5"/>
+      <path d="M4 7l8 6 8-6"/>
+    </g>
+  </g>
+
+    <text x="86" y="42" font-size="16" font-weight="700" fill="#1E0B0C">Email</text>
+    <text x="86" y="63" font-size="12.5" font-weight="400" fill="#7A5E5A">Email me</text>
+
+    <rect class="ld0" x="281" y="22" width="10" height="10" rx="2.5" fill="#F7C6BF"/><rect class="ld1" x="281" y="38" width="10" height="10" rx="2.5" fill="#F08A80"/><rect class="ld2" x="281" y="54" width="10" height="10" rx="2.5" fill="#E1141A"/>
+  
+</svg>

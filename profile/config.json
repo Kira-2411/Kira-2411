@@ -1,0 +1,95 @@
+{
+  "username": "Kira-2411",
+  "name": "GIA BAO",
+  "role": "Full stack developer",
+  "location": "Da Nang, Vietnam",
+  "photo": {
+    "path": "profile/avatar.jpg.jpg",
+    "crop": {
+      "left": 0.14,
+      "top": 0.10,
+      "width": 0.72,
+      "height": 0.72
+    }
+  },
+  "about": [
+    {
+      "message": "Building full-stack web apps",
+      "date": "today"
+    },
+    {
+      "message": "Exploring AI agents",
+      "date": "this week"
+    },
+    {
+      "message": "Shipped Akashi Cinema website",
+      "date": "last month"
+    },
+    {
+      "message": "Started coding",
+      "date": "2024"
+    }
+  ],
+  "stack": [
+    "Java",
+    "Spring Boot",
+    "MySQL",
+    "Supabase",
+    "TiDB",
+    "Cloudflare",
+    "Render",
+    "HTML",
+    "Docker",
+    "GitHub",
+    "Vercel",
+    "React",
+    "JavaScript"
+  ],
+  "projects": [
+    {
+      "name": "AkashiCinema",
+      "url": "https://github.com/Kira-2411/DoAnCoSo2",
+      "description": "Movie ticket booking system",
+      "language": "Java",
+      "tags": ["Spring Boot", "React", "TiDB", "Render", "Cloudflare"]
+    }
+  ],
+  "links": [
+    {
+      "name": "Instagram",
+      "url": "https://www.instagram.com/_zaabaoo_/",
+      "icon": "instagram"
+    },
+    {
+      "name": "GitHub",
+      "url": "https://github.com/Kira-2411",
+      "icon": "github"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://www.facebook.com/gia.baoo.640364",
+      "icon": "facebook"
+    },
+    {
+      "name": "Email",
+      "url": "mailto:nguyennguyengiabao24112007@gmail.com",
+      "icon": "email"
+    }
+  ],
+  "colors": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  }
+}
