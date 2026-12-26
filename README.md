@@ -1,8 +1,8 @@
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=afac3ec" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg?v=ea59894" />
-  <img alt="GIA BAO — Full stack developer, Da Nang, Vietnam" src="profile/cards/header-light.svg?v=ea59894" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg?v=59b9bc2" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg?v=5b01418" />
+  <img alt="GIA BAO — Full stack developer, Da Nang, Vietnam" src="profile/cards/header-light.svg?v=5b01418" width="100%" />
 </picture>
 </p>
 
@@ -24,9 +24,9 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=1b57ebe" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=c43a45d" />
-  <img alt="Kira-2411 GitHub statistics" src="profile/cards/stats-light.svg?v=c43a45d" width="49%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg?v=af6f732" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg?v=952c60e" />
+  <img alt="Kira-2411 GitHub statistics" src="profile/cards/stats-light.svg?v=952c60e" width="49%" />
 </picture>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg?v=21545ee" />
@@ -37,9 +37,9 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=8b29069" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=5eac431" />
-  <img alt="Kira-2411 GitHub contribution streak" src="profile/cards/streak-light.svg?v=5eac431" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=f86927e" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=50716b6" />
+  <img alt="Kira-2411 GitHub contribution streak" src="profile/cards/streak-light.svg?v=50716b6" width="100%" />
 </picture>
 </p>
 
