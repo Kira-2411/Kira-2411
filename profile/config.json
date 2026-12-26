@@ -4,12 +4,12 @@
   "role": "Full stack developer",
   "location": "Da Nang, Vietnam",
   "photo": {
-    "path": "profile/avatar.jpg.jpg",
+    "path": "profile/avatar.jpg",
     "crop": {
-      "left": 0.14,
-      "top": 0.10,
-      "width": 0.72,
-      "height": 0.72
+      "left": 0.12,
+      "top": 0.01,
+      "width": 0.76,
+      "height": 0.76
     }
   },
   "about": [

@@ -42,7 +42,6 @@ const USER_QUERY = `
       repositories(
         first: 100
         ownerAffiliations: OWNER
-        privacy: PUBLIC
         isFork: false
         after: $after
         orderBy: { field: UPDATED_AT, direction: DESC }

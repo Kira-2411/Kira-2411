@@ -1114,26 +1114,50 @@ async function renderLanguagesCard(config, ghData, mode) {
   const rawLangs = (ghData.languages ?? []).filter((l) => l.size > 0);
   const totalSize = rawLangs.reduce((s, l) => s + l.size, 0) || 1;
 
-  // Top 4 + Other if > 5 languages, else up to 5
-  let entries = [];
-  if (rawLangs.length <= 5) {
-    entries = rawLangs.map((l) => ({ name: l.name, size: l.size }));
-  } else {
-    const top4 = rawLangs.slice(0, 4).map((l) => ({ name: l.name, size: l.size }));
-    const otherSize = rawLangs.slice(4).reduce((s, l) => s + l.size, 0);
-    entries = [...top4, { name: 'Other', size: otherSize }];
+  // Separate languages into main (>= 0.5%, get >= 1 square) and minor (< 0.5%, shown as compact pills)
+  const withExact = rawLangs.map((l) => ({
+    name: l.name,
+    size: l.size,
+    exact: (l.size / totalSize) * 100,
+  }));
+
+  let mainEntries = withExact.filter((l) => l.exact >= 0.5);
+  let minorEntries = withExact.filter((l) => l.exact < 0.5);
+
+  if (mainEntries.length === 0 && withExact.length > 0) {
+    mainEntries = [withExact[0]];
+    minorEntries = withExact.slice(1);
   }
-  if (entries.length === 0) {
-    entries = [{ name: 'No data', size: 1 }];
+  if (mainEntries.length === 0) {
+    mainEntries = [{ name: 'No data', size: 1, exact: 100 }];
   }
 
-  // Largest-remainder rounding so percentages sum to exact 100
-  const exact = entries.map((e) => ({ ...e, exact: (e.size / totalSize) * 100 }));
-  const floored = exact.map((e) => ({ ...e, pct: Math.floor(e.exact), rem: e.exact - Math.floor(e.exact) }));
+  // Cap main list at 5 (top 4 + Other)
+  if (mainEntries.length > 5) {
+    const top4 = mainEntries.slice(0, 4);
+    const otherSize = mainEntries.slice(4).reduce((s, l) => s + l.size, 0);
+    mainEntries = [...top4, { name: 'Other', size: otherSize, exact: (otherSize / totalSize) * 100 }];
+  }
+
+  // Largest-remainder rounding across mainEntries so squares always sum to exact 100 and every main entry >= 1%
+  const mainTotalSize = mainEntries.reduce((s, e) => s + e.size, 0) || 1;
+  const floored = mainEntries.map((e) => {
+    const ex = (e.size / mainTotalSize) * 100;
+    const base = Math.max(1, Math.floor(ex));
+    return { ...e, pct: base, rem: ex - Math.floor(ex) };
+  });
   let diff = 100 - floored.reduce((s, e) => s + e.pct, 0);
-  const byRem = [...floored].sort((a, b) => b.rem - a.rem);
-  for (let i = 0; i < diff; i++) {
-    byRem[i % byRem.length].pct += 1;
+  if (diff > 0) {
+    const byRem = [...floored].sort((a, b) => b.rem - a.rem);
+    for (let i = 0; i < diff; i++) {
+      byRem[i % byRem.length].pct += 1;
+    }
+  } else if (diff < 0) {
+    const byPct = [...floored].sort((a, b) => b.pct - a.pct);
+    for (let i = 0; i < -diff; i++) {
+      const target = byPct.find((e) => e.pct > 1);
+      if (target) target.pct -= 1;
+    }
   }
 
   // Palette for up to 5 languages, cohesive with the card's red/warm-stone palette
@@ -1182,10 +1206,10 @@ async function renderLanguagesCard(config, ghData, mode) {
     );
   }
 
-  let textUsed = 'LANGUAGES 1 square = 1% Sample data ';
+  let textUsed = 'LANGUAGES 1 square = 1% ALSO USED (<1%) Sample data ';
   const legendX = 296;
   const legendStartY = 96;
-  const legendRowH = 40;
+  const legendRowH = minorEntries.length > 0 ? 36 : 40;
   const legendSvg = [];
 
   floored.forEach((entry, idx) => {
@@ -1214,6 +1238,51 @@ async function renderLanguagesCard(config, ghData, mode) {
     `);
   });
 
+  // Compact pills for <1% languages instead of ugly "0%" rows
+  let minorSvg = '';
+  if (minorEntries.length > 0) {
+    const minorTopY = legendStartY + floored.length * legendRowH + 6;
+    const pills = [];
+    let px = legendX;
+    let py = minorTopY + 22;
+    const maxRight = W - 28;
+    const shownMinor = minorEntries.slice(0, 6);
+
+    shownMinor.forEach((m, idx) => {
+      textUsed += m.name;
+      const pw = Math.max(52, m.name.length * 7.6 + 22);
+      if (px + pw > maxRight && px > legendX) {
+        px = legendX;
+        py += 30;
+      }
+      if (py > H - 52) return;
+      const pStart = 12 + idx * 3;
+      const pEnd = pStart + 5;
+      cssParts.push(`
+        .lm${idx} { animation: lmIn${idx} ${LOOP_SEC}s ease-out infinite; }
+        @keyframes lmIn${idx} {
+          0%, ${pct(pStart)} { opacity: 0; transform: translateY(5px); }
+          ${pct(pEnd)}, 89% { opacity: 1; transform: translateY(0); }
+          94%, 100% { opacity: 0; transform: translateY(5px); }
+        }
+      `);
+      pills.push(`
+        <g class="lm${idx}">
+          <rect x="${px}" y="${py}" width="${pw}" height="24" rx="5" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
+          <rect x="${px + 8}" y="${py + 8.5}" width="7" height="7" rx="1.8" fill="${theme.squares[2]}"/>
+          <text x="${px + 20}" y="${py + 16}" font-size="11.5" font-weight="400" fill="${theme.secondary}">${esc(m.name)}</text>
+        </g>
+      `);
+      px += pw + 8;
+    });
+
+    minorSvg = `
+      <line x1="${legendX}" y1="${minorTopY - 4}" x2="${W - 32}" y2="${minorTopY - 4}" stroke="${theme.border}" stroke-width="1"/>
+      <text x="${legendX}" y="${minorTopY + 13}" font-size="10.5" font-weight="700" fill="${theme.secondary}">ALSO USED (&lt;1%)</text>
+      <g>${pills.join('')}</g>
+    `;
+  }
+
   const body = `
     <rect x="28" y="24" width="12" height="12" rx="2.5" fill="${theme.squares[3]}"/>
     <text x="48" y="35" font-size="14" font-weight="700" fill="${theme.secondary}">LANGUAGES</text>
@@ -1222,7 +1291,8 @@ async function renderLanguagesCard(config, ghData, mode) {
 
     <g>${gridRects.join('')}</g>
     <g>${legendSvg.join('')}</g>
-    <text x="${legendX}" y="${H - 34}" font-size="11.5" font-weight="400" fill="${theme.secondary}">1 square = 1%</text>
+    ${minorSvg}
+    <text x="${legendX}" y="${H - 26}" font-size="11.5" font-weight="400" fill="${theme.secondary}">1 square = 1%</text>
   `;
 
   return wrapSvg({
