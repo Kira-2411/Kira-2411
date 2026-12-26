@@ -1794,69 +1794,71 @@ async function renderFooterCard(config, mode) {
 // README.md Generator
 // ---------------------------------------------------------------------------
 
-function pictureTag(cardBase, alt, width) {
+function pictureTag(cardBase, alt, width, hashes) {
+  const darkVer = hashes.get(`${cardBase}-dark.svg`) ? `?v=${hashes.get(`${cardBase}-dark.svg`)}` : '';
+  const lightVer = hashes.get(`${cardBase}-light.svg`) ? `?v=${hashes.get(`${cardBase}-light.svg`)}` : '';
   return [
     '<picture>',
-    `  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${cardBase}-dark.svg" />`,
-    `  <source media="(prefers-color-scheme: light)" srcset="profile/cards/${cardBase}-light.svg" />`,
-    `  <img alt="${esc(alt)}" src="profile/cards/${cardBase}-light.svg" width="${width}" />`,
+    `  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${cardBase}-dark.svg${darkVer}" />`,
+    `  <source media="(prefers-color-scheme: light)" srcset="profile/cards/${cardBase}-light.svg${lightVer}" />`,
+    `  <img alt="${esc(alt)}" src="profile/cards/${cardBase}-light.svg${lightVer}" width="${width}" />`,
     '</picture>',
   ].join('\n');
 }
 
-function linkedPictureTag(url, cardBase, alt, width) {
+function linkedPictureTag(url, cardBase, alt, width, hashes) {
   return [
     `<a href="${esc(url)}">`,
-    pictureTag(cardBase, alt, width),
+    pictureTag(cardBase, alt, width, hashes),
     '</a>',
   ].join('\n');
 }
 
-function buildReadme(config) {
+function buildReadme(config, hashes) {
   const projects = config.projects ?? [];
   const links = config.links ?? [];
   const sections = [];
 
   // 1. Header
   sections.push(
-    `<p align="center">\n${pictureTag('header', `${config.name} — ${config.role}, ${config.location}`, '100%')}\n</p>`,
+    `<p align="center">\n${pictureTag('header', `${config.name} — ${config.role}, ${config.location}`, '100%', hashes)}\n</p>`,
   );
 
   // 2. About
   sections.push(
-    `<p align="center">\n${pictureTag('about', `About ${config.name} commit history`, '100%')}\n</p>`,
+    `<p align="center">\n${pictureTag('about', `About ${config.name} commit history`, '100%', hashes)}\n</p>`,
   );
 
   // 3. Stack
   sections.push(
-    `<p align="center">\n${pictureTag('stack', `Tech stack: ${config.stack.join(', ')}`, '100%')}\n</p>`,
+    `<p align="center">\n${pictureTag('stack', `Tech stack: ${config.stack.join(', ')}`, '100%', hashes)}\n</p>`,
   );
 
   // 4 & 5. Stats + Languages pair (49% each)
   sections.push(
     [
       '<p align="center">',
-      pictureTag('stats', `${config.username} GitHub statistics`, '49%'),
-      pictureTag('languages', `${config.username} top programming languages`, '49%'),
+      pictureTag('stats', `${config.username} GitHub statistics`, '49%', hashes),
+      pictureTag('languages', `${config.username} top programming languages`, '49%', hashes),
       '</p>',
     ].join('\n'),
   );
 
   // 6. Streak
   sections.push(
-    `<p align="center">\n${pictureTag('streak', `${config.username} GitHub contribution streak`, '100%')}\n</p>`,
+    `<p align="center">\n${pictureTag('streak', `${config.username} GitHub contribution streak`, '100%', hashes)}\n</p>`,
   );
 
   // 7. Projects heading + cards
   sections.push(
-    `<p align="center">\n${pictureTag('projects-heading', 'Featured projects', '100%')}\n</p>`,
+    `<p align="center">\n${pictureTag('projects-heading', 'Featured projects', '100%', hashes)}\n</p>`,
   );
 
   if (projects.length === 1) {
     const p = projects[0];
     const base = `project-0-${slugify(p.name)}`;
     sections.push(
-      `<p align="center">\n${linkedPictureTag(p.url, base, `${p.name}: ${p.description}`, '100%')}\n</p>`,
+      `<p align="center">\n${linkedPictureTag(p.url, base, `${p.name}: ${p.description}`, '100%', hashes)}\n</p>`,
     );
   } else if (projects.length > 1) {
     for (let i = 0; i < projects.length; i += 2) {
@@ -1864,7 +1866,7 @@ function buildReadme(config) {
       const tags = pair.map((p, offset) => {
         const idx = i + offset;
         const base = `project-${idx}-${slugify(p.name)}`;
-        return linkedPictureTag(p.url, base, `${p.name}: ${p.description}`, '49%');
+        return linkedPictureTag(p.url, base, `${p.name}: ${p.description}`, '49%', hashes);
       });
       sections.push(`<p align="center">\n${tags.join('\n')}\n</p>`);
     }
@@ -1874,14 +1876,14 @@ function buildReadme(config) {
   if (links.length > 0) {
     const linkTags = links.map((l, idx) => {
       const base = `link-${idx}-${slugify(l.name)}`;
-      return linkedPictureTag(l.url, base, `${l.name} profile link`, '23%');
+      return linkedPictureTag(l.url, base, `${l.name} profile link`, '23%', hashes);
     });
     sections.push(`<p align="center">\n${linkTags.join('\n')}\n</p>`);
   }
 
   // 9. Footer
   sections.push(
-    `<p align="center">\n${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%')}\n</p>`,
+    `<p align="center">\n${pictureTag('footer', 'git push origin main — Everything up-to-date', '100%', hashes)}\n</p>`,
   );
 
   return sections.join('\n\n') + '\n';
@@ -1906,10 +1908,13 @@ async function main() {
   }
 
   const written = [];
+  const hashes = new Map();
   const saveCard = async (baseName, mode, svg) => {
-    const filePath = path.join(CARDS_DIR, `${baseName}-${mode}.svg`);
+    const fileName = `${baseName}-${mode}.svg`;
+    const filePath = path.join(CARDS_DIR, fileName);
     await writeFile(filePath, svg, 'utf8');
-    written.push(`${baseName}-${mode}.svg`);
+    written.push(fileName);
+    hashes.set(fileName, shortHash(svg));
   };
 
   for (const mode of ['light', 'dark']) {
@@ -1939,7 +1944,7 @@ async function main() {
     await saveCard('footer', mode, await renderFooterCard(config, mode));
   }
 
-  const readme = buildReadme(config);
+  const readme = buildReadme(config, hashes);
   await writeFile(README_PATH, readme, 'utf8');
 
   console.log(
