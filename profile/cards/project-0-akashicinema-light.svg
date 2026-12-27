@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="186" viewBox="0 0 1280 186" role="img" aria-label="AkashiCinema — Movie ticket booking system">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="182" viewBox="0 0 1280 182" role="img" aria-label="AkashiCinema — Movie ticket booking system">
   <title>AkashiCinema — Movie ticket booking system</title>
   <style><![CDATA[
 
@@ -11,169 +11,204 @@
     }
   
 
-        .pm0 { animation: pmPop0 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .pTitle { animation: pReveal1 13s ease-out infinite; }
+    @keyframes pReveal1 {
+      0%, 4% { opacity: 0; transform: translateY(6px); }
+      12%, 88% { opacity: 1; transform: translateY(0); }
+      94%, 100% { opacity: 0; transform: translateY(6px); }
+    }
+    .pDesc { animation: pReveal2 13s ease-out infinite; }
+    @keyframes pReveal2 {
+      0%, 9% { opacity: 0; transform: translateY(6px); }
+      17%, 88% { opacity: 1; transform: translateY(0); }
+      94%, 100% { opacity: 0; transform: translateY(6px); }
+    }
+    .pLang { animation: pReveal3 13s ease-out infinite; }
+    @keyframes pReveal3 {
+      0%, 22% { opacity: 0; transform: translateY(5px); }
+      30%, 88% { opacity: 1; transform: translateY(0); }
+      94%, 100% { opacity: 0; transform: translateY(5px); }
+    }
+    
+
+        .pm0 { animation: pmPop0 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
         @keyframes pmPop0 {
-          0%, 3% { opacity: 0.2; transform: scale(0.5); }
-          8%, 89% { opacity: 1; transform: scale(1); }
-          94%, 100% { opacity: 0.2; transform: scale(0.5); }
+          0%, 4% { opacity: 0.18; transform: scale(0.45); }
+          9.5%, 88% { opacity: 1; transform: scale(1); }
+          94%, 100% { opacity: 0.18; transform: scale(0.45); }
         }
       
 
-        .pm1 { animation: pmPop1 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        .pm1 { animation: pmPop1 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
         @keyframes pmPop1 {
-          0%, 5% { opacity: 0.2; transform: scale(0.5); }
-          10%, 89% { opacity: 1; transform: scale(1); }
-          94%, 100% { opacity: 0.2; transform: scale(0.5); }
+          0%, 6.2% { opacity: 0.18; transform: scale(0.45); }
+          11.7%, 88% { opacity: 1; transform: scale(1); }
+          94%, 100% { opacity: 0.18; transform: scale(0.45); }
         }
       
 
-        .pm2 { animation: pmPop2 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        .pm2 { animation: pmPop2 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
         @keyframes pmPop2 {
-          0%, 7% { opacity: 0.2; transform: scale(0.5); }
-          12%, 89% { opacity: 1; transform: scale(1); }
-          94%, 100% { opacity: 0.2; transform: scale(0.5); }
+          0%, 8.4% { opacity: 0.18; transform: scale(0.45); }
+          13.9%, 88% { opacity: 1; transform: scale(1); }
+          94%, 100% { opacity: 0.18; transform: scale(0.45); }
         }
       
 
-        .pm3 { animation: pmPop3 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        .pm3 { animation: pmPop3 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
         @keyframes pmPop3 {
-          0%, 9% { opacity: 0.2; transform: scale(0.5); }
-          14%, 89% { opacity: 1; transform: scale(1); }
-          94%, 100% { opacity: 0.2; transform: scale(0.5); }
+          0%, 10.6% { opacity: 0.18; transform: scale(0.45); }
+          16.1%, 88% { opacity: 1; transform: scale(1); }
+          94%, 100% { opacity: 0.18; transform: scale(0.45); }
         }
       
 
-        .pm4 { animation: pmPop4 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        .pm4 { animation: pmPop4 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
         @keyframes pmPop4 {
-          0%, 11% { opacity: 0.2; transform: scale(0.5); }
-          16%, 89% { opacity: 1; transform: scale(1); }
-          94%, 100% { opacity: 0.2; transform: scale(0.5); }
+          0%, 12.8% { opacity: 0.18; transform: scale(0.45); }
+          18.3%, 88% { opacity: 1; transform: scale(1); }
+          94%, 100% { opacity: 0.18; transform: scale(0.45); }
         }
       
 
-        .pm5 { animation: pmPop5 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        .pm5 { animation: pmPop5 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
         @keyframes pmPop5 {
-          0%, 13% { opacity: 0.2; transform: scale(0.5); }
-          18%, 89% { opacity: 1; transform: scale(1); }
-          94%, 100% { opacity: 0.2; transform: scale(0.5); }
+          0%, 15% { opacity: 0.18; transform: scale(0.45); }
+          20.5%, 88% { opacity: 1; transform: scale(1); }
+          94%, 100% { opacity: 0.18; transform: scale(0.45); }
         }
       
 
-        .pm6 { animation: pmPop6 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        .pm6 { animation: pmPop6 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
         @keyframes pmPop6 {
-          0%, 15% { opacity: 0.2; transform: scale(0.5); }
-          20%, 89% { opacity: 1; transform: scale(1); }
-          94%, 100% { opacity: 0.2; transform: scale(0.5); }
+          0%, 17.2% { opacity: 0.18; transform: scale(0.45); }
+          22.7%, 88% { opacity: 1; transform: scale(1); }
+          94%, 100% { opacity: 0.18; transform: scale(0.45); }
         }
       
 
-        .pm7 { animation: pmPop7 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        .pm7 { animation: pmPop7 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
         @keyframes pmPop7 {
-          0%, 17% { opacity: 0.2; transform: scale(0.5); }
-          22%, 89% { opacity: 1; transform: scale(1); }
-          94%, 100% { opacity: 0.2; transform: scale(0.5); }
+          0%, 19.4% { opacity: 0.18; transform: scale(0.45); }
+          24.9%, 88% { opacity: 1; transform: scale(1); }
+          94%, 100% { opacity: 0.18; transform: scale(0.45); }
         }
       
 
-        .pm8 { animation: pmPop8 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        .pm8 { animation: pmPop8 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
         @keyframes pmPop8 {
-          0%, 19% { opacity: 0.2; transform: scale(0.5); }
-          24%, 89% { opacity: 1; transform: scale(1); }
-          94%, 100% { opacity: 0.2; transform: scale(0.5); }
+          0%, 21.6% { opacity: 0.18; transform: scale(0.45); }
+          27.1%, 88% { opacity: 1; transform: scale(1); }
+          94%, 100% { opacity: 0.18; transform: scale(0.45); }
         }
       
 
-        .pm9 { animation: pmPop9 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        .pm9 { animation: pmPop9 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
         @keyframes pmPop9 {
-          0%, 21% { opacity: 0.2; transform: scale(0.5); }
-          26%, 89% { opacity: 1; transform: scale(1); }
-          94%, 100% { opacity: 0.2; transform: scale(0.5); }
+          0%, 23.8% { opacity: 0.18; transform: scale(0.45); }
+          29.3%, 88% { opacity: 1; transform: scale(1); }
+          94%, 100% { opacity: 0.18; transform: scale(0.45); }
         }
       
 
-      .pt0 { animation: ptIn0 12s ease-out infinite; }
+        .pm10 { animation: pmPop10 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        @keyframes pmPop10 {
+          0%, 26% { opacity: 0.18; transform: scale(0.45); }
+          31.5%, 88% { opacity: 1; transform: scale(1); }
+          94%, 100% { opacity: 0.18; transform: scale(0.45); }
+        }
+      
+
+        .pm11 { animation: pmPop11 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+        @keyframes pmPop11 {
+          0%, 28.2% { opacity: 0.18; transform: scale(0.45); }
+          33.7%, 88% { opacity: 1; transform: scale(1); }
+          94%, 100% { opacity: 0.18; transform: scale(0.45); }
+        }
+      
+
+      .pt0 { animation: ptIn0 13s ease-out infinite; }
       @keyframes ptIn0 {
-        0%, 6% { opacity: 0; transform: translateY(6px); }
-        11%, 89% { opacity: 1; transform: translateY(0); }
-        94%, 100% { opacity: 0; transform: translateY(6px); }
+        0%, 14% { opacity: 0; transform: translateY(5px); }
+        19.5%, 88% { opacity: 1; transform: translateY(0); }
+        94%, 100% { opacity: 0; transform: translateY(5px); }
       }
     
 
-      .pt1 { animation: ptIn1 12s ease-out infinite; }
+      .pt1 { animation: ptIn1 13s ease-out infinite; }
       @keyframes ptIn1 {
-        0%, 9% { opacity: 0; transform: translateY(6px); }
-        14%, 89% { opacity: 1; transform: translateY(0); }
-        94%, 100% { opacity: 0; transform: translateY(6px); }
+        0%, 17% { opacity: 0; transform: translateY(5px); }
+        22.5%, 88% { opacity: 1; transform: translateY(0); }
+        94%, 100% { opacity: 0; transform: translateY(5px); }
       }
     
 
-      .pt2 { animation: ptIn2 12s ease-out infinite; }
+      .pt2 { animation: ptIn2 13s ease-out infinite; }
       @keyframes ptIn2 {
-        0%, 12% { opacity: 0; transform: translateY(6px); }
-        17%, 89% { opacity: 1; transform: translateY(0); }
-        94%, 100% { opacity: 0; transform: translateY(6px); }
+        0%, 20% { opacity: 0; transform: translateY(5px); }
+        25.5%, 88% { opacity: 1; transform: translateY(0); }
+        94%, 100% { opacity: 0; transform: translateY(5px); }
       }
     
 
-      .pt3 { animation: ptIn3 12s ease-out infinite; }
+      .pt3 { animation: ptIn3 13s ease-out infinite; }
       @keyframes ptIn3 {
-        0%, 15% { opacity: 0; transform: translateY(6px); }
-        20%, 89% { opacity: 1; transform: translateY(0); }
-        94%, 100% { opacity: 0; transform: translateY(6px); }
+        0%, 23% { opacity: 0; transform: translateY(5px); }
+        28.5%, 88% { opacity: 1; transform: translateY(0); }
+        94%, 100% { opacity: 0; transform: translateY(5px); }
       }
     
 
-      .pt4 { animation: ptIn4 12s ease-out infinite; }
+      .pt4 { animation: ptIn4 13s ease-out infinite; }
       @keyframes ptIn4 {
-        0%, 18% { opacity: 0; transform: translateY(6px); }
-        23%, 89% { opacity: 1; transform: translateY(0); }
-        94%, 100% { opacity: 0; transform: translateY(6px); }
+        0%, 26% { opacity: 0; transform: translateY(5px); }
+        31.5%, 88% { opacity: 1; transform: translateY(0); }
+        94%, 100% { opacity: 0; transform: translateY(5px); }
       }
     
   ]]></style>
-  <rect x="1" y="1" width="1278" height="184" rx="14" ry="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1278" height="180" rx="14" ry="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
   
-    <!-- Repo square mark & name -->
-    <rect x="32" y="34" width="16" height="16" rx="3.5" fill="#E1141A"/>
-    <text x="58" y="48" font-size="22" font-weight="700" fill="#1E0B0C">AkashiCinema</text>
-    
+    <g class="pTitle">
+      <rect x="34" y="30" width="14" height="14" rx="3" fill="#E1141A"/>
+      <text x="58" y="43" font-size="20" font-weight="700" fill="#1E0B0C">AkashiCinema</text>
+      
+    </g>
 
-    <!-- Description -->
-    <text x="32" y="84" font-size="15.5" font-weight="400" fill="#7A5E5A">Movie ticket booking system</text>
+    <text class="pDesc" x="34" y="76" font-size="14.5" font-weight="400" fill="#7A5E5A">Movie ticket booking system</text>
 
-    <!-- Language & tags -->
-    
-    <rect x="32" y="136" width="70" height="28" rx="6" fill="#F1E2DD" stroke="#E1141A" stroke-width="1.2"/>
-    <rect x="42" y="145" width="10" height="10" rx="2.5" fill="#E1141A"/>
-    <text x="59" y="155" font-size="12.5" font-weight="700" fill="#1E0B0C">Java</text>
-  
     
       <g class="pt0">
-        <rect x="112" y="136" width="112.19999999999999" height="28" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
-        <text x="168.1" y="155" text-anchor="middle" font-size="12" font-weight="400" fill="#7A5E5A">Spring Boot</text>
+        <rect x="34" y="104" width="108" height="24" rx="5" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="88" y="120" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7A5E5A">Spring Boot</text>
       </g>
     
       <g class="pt1">
-        <rect x="232.2" y="136" width="63" height="28" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
-        <text x="263.7" y="155" text-anchor="middle" font-size="12" font-weight="400" fill="#7A5E5A">React</text>
+        <rect x="150" y="104" width="60" height="24" rx="5" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="180" y="120" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7A5E5A">React</text>
       </g>
     
       <g class="pt2">
-        <rect x="303.2" y="136" width="54.8" height="28" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
-        <text x="330.59999999999997" y="155" text-anchor="middle" font-size="12" font-weight="400" fill="#7A5E5A">TiDB</text>
+        <rect x="218" y="104" width="54" height="24" rx="5" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="245" y="120" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7A5E5A">TiDB</text>
       </g>
     
       <g class="pt3">
-        <rect x="366" y="136" width="71.19999999999999" height="28" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
-        <text x="401.6" y="155" text-anchor="middle" font-size="12" font-weight="400" fill="#7A5E5A">Render</text>
+        <rect x="280" y="104" width="68" height="24" rx="5" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="314" y="120" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7A5E5A">Render</text>
       </g>
     
       <g class="pt4">
-        <rect x="445.2" y="136" width="104" height="28" rx="6" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
-        <text x="497.2" y="155" text-anchor="middle" font-size="12" font-weight="400" fill="#7A5E5A">Cloudflare</text>
+        <rect x="356" y="104" width="100" height="24" rx="5" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+        <text x="406" y="120" text-anchor="middle" font-size="11.5" font-weight="400" fill="#7A5E5A">Cloudflare</text>
       </g>
     
 
-    <g><rect class="pm0" x="1024" y="36" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm1" x="1040" y="36" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm2" x="1056" y="36" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm3" x="1072" y="36" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm4" x="1088" y="36" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm5" x="1104" y="36" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm6" x="1120" y="36" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm7" x="1136" y="36" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm8" x="1152" y="36" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm9" x="1168" y="36" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm0" x="1184" y="36" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm1" x="1200" y="36" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm2" x="1216" y="36" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm3" x="1232" y="36" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm1" x="1024" y="52" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm2" x="1040" y="52" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm3" x="1056" y="52" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm4" x="1072" y="52" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm5" x="1088" y="52" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm6" x="1104" y="52" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm7" x="1120" y="52" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm8" x="1136" y="52" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm9" x="1152" y="52" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm0" x="1168" y="52" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm1" x="1184" y="52" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm2" x="1200" y="52" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm3" x="1216" y="52" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm4" x="1232" y="52" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm2" x="1024" y="68" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm3" x="1040" y="68" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm4" x="1056" y="68" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm5" x="1072" y="68" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm6" x="1088" y="68" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm7" x="1104" y="68" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm8" x="1120" y="68" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm9" x="1136" y="68" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm0" x="1152" y="68" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm1" x="1168" y="68" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm2" x="1184" y="68" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm3" x="1200" y="68" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm4" x="1216" y="68" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm5" x="1232" y="68" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm3" x="1024" y="84" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm4" x="1040" y="84" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm5" x="1056" y="84" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm6" x="1072" y="84" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm7" x="1088" y="84" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm8" x="1104" y="84" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm9" x="1120" y="84" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm0" x="1136" y="84" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm1" x="1152" y="84" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm2" x="1168" y="84" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm3" x="1184" y="84" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm4" x="1200" y="84" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm5" x="1216" y="84" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm6" x="1232" y="84" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm4" x="1024" y="100" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm5" x="1040" y="100" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm6" x="1056" y="100" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm7" x="1072" y="100" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm8" x="1088" y="100" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm9" x="1104" y="100" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm0" x="1120" y="100" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm1" x="1136" y="100" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm2" x="1152" y="100" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm3" x="1168" y="100" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm4" x="1184" y="100" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm5" x="1200" y="100" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm6" x="1216" y="100" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm7" x="1232" y="100" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm5" x="1024" y="116" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm6" x="1040" y="116" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm7" x="1056" y="116" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm8" x="1072" y="116" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm9" x="1088" y="116" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm0" x="1104" y="116" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm1" x="1120" y="116" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm2" x="1136" y="116" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm3" x="1152" y="116" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm4" x="1168" y="116" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm5" x="1184" y="116" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm6" x="1200" y="116" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm7" x="1216" y="116" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm8" x="1232" y="116" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm6" x="1024" y="132" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm7" x="1040" y="132" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm8" x="1056" y="132" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm9" x="1072" y="132" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm0" x="1088" y="132" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm1" x="1104" y="132" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm2" x="1120" y="132" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm3" x="1136" y="132" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm4" x="1152" y="132" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm5" x="1168" y="132" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm6" x="1184" y="132" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm7" x="1200" y="132" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm8" x="1216" y="132" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm9" x="1232" y="132" width="12" height="12" rx="2.5" fill="#E1141A"/></g>
+    <g class="pLang">
+      <rect x="34" y="146" width="10" height="10" rx="2.5" fill="#E1141A"/>
+      <text x="52" y="155" font-size="13" font-weight="700" fill="#1E0B0C">Java</text>
+    </g>
+
+    <g><rect class="pm0" x="1022" y="34" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm1" x="1038" y="34" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm2" x="1054" y="34" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm3" x="1070" y="34" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm4" x="1086" y="34" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm5" x="1102" y="34" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm6" x="1118" y="34" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm7" x="1134" y="34" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm8" x="1150" y="34" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm9" x="1166" y="34" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm10" x="1182" y="34" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm11" x="1198" y="34" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm0" x="1214" y="34" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm1" x="1230" y="34" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm1" x="1022" y="50" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm2" x="1038" y="50" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm3" x="1054" y="50" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm4" x="1070" y="50" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm5" x="1086" y="50" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm6" x="1102" y="50" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm7" x="1118" y="50" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm8" x="1134" y="50" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm9" x="1150" y="50" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm10" x="1166" y="50" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm11" x="1182" y="50" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm0" x="1198" y="50" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm1" x="1214" y="50" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm2" x="1230" y="50" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm2" x="1022" y="66" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm3" x="1038" y="66" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm4" x="1054" y="66" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm5" x="1070" y="66" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm6" x="1086" y="66" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm7" x="1102" y="66" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm8" x="1118" y="66" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm9" x="1134" y="66" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm10" x="1150" y="66" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm11" x="1166" y="66" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm0" x="1182" y="66" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm1" x="1198" y="66" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm2" x="1214" y="66" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm3" x="1230" y="66" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm3" x="1022" y="82" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm4" x="1038" y="82" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm5" x="1054" y="82" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm6" x="1070" y="82" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm7" x="1086" y="82" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm8" x="1102" y="82" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm9" x="1118" y="82" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm10" x="1134" y="82" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm11" x="1150" y="82" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm0" x="1166" y="82" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm1" x="1182" y="82" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm2" x="1198" y="82" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm3" x="1214" y="82" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm4" x="1230" y="82" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm4" x="1022" y="98" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm5" x="1038" y="98" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm6" x="1054" y="98" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm7" x="1070" y="98" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm8" x="1086" y="98" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm9" x="1102" y="98" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm10" x="1118" y="98" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm11" x="1134" y="98" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm0" x="1150" y="98" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm1" x="1166" y="98" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm2" x="1182" y="98" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm3" x="1198" y="98" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm4" x="1214" y="98" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm5" x="1230" y="98" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm5" x="1022" y="114" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm6" x="1038" y="114" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm7" x="1054" y="114" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm8" x="1070" y="114" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm9" x="1086" y="114" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm10" x="1102" y="114" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm11" x="1118" y="114" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm0" x="1134" y="114" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm1" x="1150" y="114" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm2" x="1166" y="114" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm3" x="1182" y="114" width="12" height="12" rx="2.5" fill="#F08A80"/><rect class="pm4" x="1198" y="114" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm5" x="1214" y="114" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm6" x="1230" y="114" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm6" x="1022" y="130" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm7" x="1038" y="130" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm8" x="1054" y="130" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm9" x="1070" y="130" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm10" x="1086" y="130" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm11" x="1102" y="130" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm0" x="1118" y="130" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm1" x="1134" y="130" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm2" x="1150" y="130" width="12" height="12" rx="2.5" fill="#E1141A"/><rect class="pm3" x="1166" y="130" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm4" x="1182" y="130" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm5" x="1198" y="130" width="12" height="12" rx="2.5" fill="#F1E2DD"/><rect class="pm6" x="1214" y="130" width="12" height="12" rx="2.5" fill="#F7C6BF"/><rect class="pm7" x="1230" y="130" width="12" height="12" rx="2.5" fill="#E1141A"/></g>
   
 </svg>

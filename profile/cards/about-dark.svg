@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="314" viewBox="0 0 1280 314" role="img" aria-label="About GIA BAO — git log">
-  <title>About GIA BAO — git log</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="298" viewBox="0 0 1280 298" role="img" aria-label="About GIA BAO — git log --graph">
+  <title>About GIA BAO — git log --graph</title>
   <style><![CDATA[
 
     @font-face{font-family:'JetBrains Mono';font-style:normal;font-weight:400;src:url('data:font/woff2;base64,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') format('woff2');}
@@ -12,115 +12,111 @@
   
 
     .branchLine {
-      stroke-dasharray: 156;
+      stroke-dasharray: 150;
       stroke-dashoffset: 0;
-      animation: drawBranch 12s ease-out infinite;
+      animation: drawBranch 13s ease-out infinite;
     }
     @keyframes drawBranch {
-      0%, 2% { stroke-dashoffset: 156; }
-      24%, 89% { stroke-dashoffset: 0; }
-      94%, 100% { stroke-dashoffset: 156; }
+      0%, 2% { stroke-dashoffset: 150; }
+      32%, 88% { stroke-dashoffset: 0; }
+      94%, 100% { stroke-dashoffset: 150; }
     }
     
 
-      .cRow0 { animation: cRowAnim0 12s ease-out infinite; }
+      .cRow0 { animation: cRowAnim0 13s ease-out infinite; }
       @keyframes cRowAnim0 {
-        0%, 3% { opacity: 0; transform: translateX(-10px); }
-        7.5%, 89% { opacity: 1; transform: translateX(0); }
-        94%, 100% { opacity: 0; transform: translateX(-10px); }
+        0%, 3% { opacity: 0; transform: translateX(-12px); }
+        9%, 88% { opacity: 1; transform: translateX(0); }
+        94%, 100% { opacity: 0; transform: translateX(-12px); }
       }
-      .cNode0 { animation: cNodeAnim0 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      .cNode0 { animation: cNodeAnim0 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
       @keyframes cNodeAnim0 {
         0%, 3% { opacity: 0; transform: scale(0); }
-        7.5%, 89% { opacity: 1; transform: scale(1); }
+        9%, 88% { opacity: 1; transform: scale(1); }
         94%, 100% { opacity: 0; transform: scale(0); }
       }
     
 
-      .cRow1 { animation: cRowAnim1 12s ease-out infinite; }
+      .cRow1 { animation: cRowAnim1 13s ease-out infinite; }
       @keyframes cRowAnim1 {
-        0%, 8.2% { opacity: 0; transform: translateX(-10px); }
-        12.7%, 89% { opacity: 1; transform: translateX(0); }
-        94%, 100% { opacity: 0; transform: translateX(-10px); }
+        0%, 10.5% { opacity: 0; transform: translateX(-12px); }
+        16.5%, 88% { opacity: 1; transform: translateX(0); }
+        94%, 100% { opacity: 0; transform: translateX(-12px); }
       }
-      .cNode1 { animation: cNodeAnim1 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      .cNode1 { animation: cNodeAnim1 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
       @keyframes cNodeAnim1 {
-        0%, 8.2% { opacity: 0; transform: scale(0); }
-        12.7%, 89% { opacity: 1; transform: scale(1); }
+        0%, 10.5% { opacity: 0; transform: scale(0); }
+        16.5%, 88% { opacity: 1; transform: scale(1); }
         94%, 100% { opacity: 0; transform: scale(0); }
       }
     
 
-      .cRow2 { animation: cRowAnim2 12s ease-out infinite; }
+      .cRow2 { animation: cRowAnim2 13s ease-out infinite; }
       @keyframes cRowAnim2 {
-        0%, 13.4% { opacity: 0; transform: translateX(-10px); }
-        17.9%, 89% { opacity: 1; transform: translateX(0); }
-        94%, 100% { opacity: 0; transform: translateX(-10px); }
+        0%, 18% { opacity: 0; transform: translateX(-12px); }
+        24%, 88% { opacity: 1; transform: translateX(0); }
+        94%, 100% { opacity: 0; transform: translateX(-12px); }
       }
-      .cNode2 { animation: cNodeAnim2 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      .cNode2 { animation: cNodeAnim2 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
       @keyframes cNodeAnim2 {
-        0%, 13.4% { opacity: 0; transform: scale(0); }
-        17.9%, 89% { opacity: 1; transform: scale(1); }
+        0%, 18% { opacity: 0; transform: scale(0); }
+        24%, 88% { opacity: 1; transform: scale(1); }
         94%, 100% { opacity: 0; transform: scale(0); }
       }
     
 
-      .cRow3 { animation: cRowAnim3 12s ease-out infinite; }
+      .cRow3 { animation: cRowAnim3 13s ease-out infinite; }
       @keyframes cRowAnim3 {
-        0%, 18.6% { opacity: 0; transform: translateX(-10px); }
-        23.1%, 89% { opacity: 1; transform: translateX(0); }
-        94%, 100% { opacity: 0; transform: translateX(-10px); }
+        0%, 25.5% { opacity: 0; transform: translateX(-12px); }
+        31.5%, 88% { opacity: 1; transform: translateX(0); }
+        94%, 100% { opacity: 0; transform: translateX(-12px); }
       }
-      .cNode3 { animation: cNodeAnim3 12s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+      .cNode3 { animation: cNodeAnim3 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
       @keyframes cNodeAnim3 {
-        0%, 18.6% { opacity: 0; transform: scale(0); }
-        23.1%, 89% { opacity: 1; transform: scale(1); }
+        0%, 25.5% { opacity: 0; transform: scale(0); }
+        31.5%, 88% { opacity: 1; transform: scale(1); }
         94%, 100% { opacity: 0; transform: scale(0); }
       }
     
   ]]></style>
-  <rect x="1" y="1" width="1278" height="312" rx="14" ry="14" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5"/>
+  <rect x="1" y="1" width="1278" height="296" rx="14" ry="14" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5"/>
   
-    <!-- Header -->
-    <rect x="36" y="26" width="12" height="12" rx="2.5" fill="#E1141A"/>
-    <text x="58" y="37" font-size="14" font-weight="700" fill="#A98F8B">$ git log --graph --oneline</text>
-    <line x1="36" y1="56" x2="1244" y2="56" stroke="#2E1A1C" stroke-width="1"/>
-
-    <!-- Branch line -->
-    <line class="branchLine" x1="56" y1="98" x2="56" y2="254" stroke="#9A1218" stroke-width="3" stroke-linecap="round"/>
-
-    <!-- Commits -->
     
-      <rect class="cNode0" x="49" y="91" width="14" height="14" rx="3" fill="#E1141A" stroke="#140A0B" stroke-width="2.5"/>
+    <text x="36" y="42" font-size="14.5" font-weight="700" fill="#E1141A">$</text>
+    <text x="52" y="42" font-size="14.5" font-weight="700" fill="#FBF3EC">git log --graph</text>
+  
+    <line class="branchLine" x1="52" y1="90" x2="52" y2="240" stroke="#9A1218" stroke-width="2.6" stroke-linecap="round"/>
+    
+      <rect class="cNode0" x="45.5" y="83.5" width="13" height="13" rx="3" fill="#E1141A" stroke="#140A0B" stroke-width="2.5"/>
       <g class="cRow0">
-        <text x="86" y="103" font-size="15" font-weight="700" fill="#E1141A">50ab4ee</text>
-        <text x="174" y="103" font-size="14.5" font-weight="700" fill="#E1141A">(HEAD -&gt; main)</text>
-        <text x="326" y="103" font-size="16" font-weight="700" fill="#FBF3EC">Building full-stack web apps</text>
-        <text x="1244" y="103" text-anchor="end" font-size="14" font-weight="400" fill="#A98F8B">today</text>
+        <text x="80" y="95" font-size="15" font-weight="700" fill="#E1141A">50ab4ee</text>
+        <text x="168" y="95" font-size="14.5" font-weight="700" fill="#E1141A">(HEAD -&gt; main)</text>
+        <text x="318" y="95" font-size="15.5" font-weight="700" fill="#FBF3EC">Building full-stack web apps</text>
+        <text x="1244" y="95" text-anchor="end" font-size="14" font-weight="400" fill="#A98F8B">today</text>
       </g>
     
-      <rect class="cNode1" x="49" y="143" width="14" height="14" rx="3" fill="#9A1218" stroke="#140A0B" stroke-width="2.5"/>
+      <rect class="cNode1" x="45.5" y="133.5" width="13" height="13" rx="3" fill="#9A1218" stroke="#140A0B" stroke-width="2.5"/>
       <g class="cRow1">
-        <text x="86" y="155" font-size="15" font-weight="700" fill="#E1141A">df83d51</text>
+        <text x="80" y="145" font-size="15" font-weight="700" fill="#E1141A">df83d51</text>
         
-        <text x="174" y="155" font-size="16" font-weight="400" fill="#FBF3EC">Exploring AI agents</text>
-        <text x="1244" y="155" text-anchor="end" font-size="14" font-weight="400" fill="#A98F8B">this week</text>
+        <text x="168" y="145" font-size="15.5" font-weight="400" fill="#FBF3EC">Exploring AI agents</text>
+        <text x="1244" y="145" text-anchor="end" font-size="14" font-weight="400" fill="#A98F8B">this week</text>
       </g>
     
-      <rect class="cNode2" x="49" y="195" width="14" height="14" rx="3" fill="#9A1218" stroke="#140A0B" stroke-width="2.5"/>
+      <rect class="cNode2" x="45.5" y="183.5" width="13" height="13" rx="3" fill="#9A1218" stroke="#140A0B" stroke-width="2.5"/>
       <g class="cRow2">
-        <text x="86" y="207" font-size="15" font-weight="700" fill="#E1141A">766ece2</text>
+        <text x="80" y="195" font-size="15" font-weight="700" fill="#E1141A">766ece2</text>
         
-        <text x="174" y="207" font-size="16" font-weight="400" fill="#FBF3EC">Shipped Akashi Cinema website</text>
-        <text x="1244" y="207" text-anchor="end" font-size="14" font-weight="400" fill="#A98F8B">last month</text>
+        <text x="168" y="195" font-size="15.5" font-weight="400" fill="#FBF3EC">Shipped Akashi Cinema website</text>
+        <text x="1244" y="195" text-anchor="end" font-size="14" font-weight="400" fill="#A98F8B">last month</text>
       </g>
     
-      <rect class="cNode3" x="49" y="247" width="14" height="14" rx="3" fill="#9A1218" stroke="#140A0B" stroke-width="2.5"/>
+      <rect class="cNode3" x="45.5" y="233.5" width="13" height="13" rx="3" fill="#9A1218" stroke="#140A0B" stroke-width="2.5"/>
       <g class="cRow3">
-        <text x="86" y="259" font-size="15" font-weight="700" fill="#E1141A">8e3a958</text>
+        <text x="80" y="245" font-size="15" font-weight="700" fill="#E1141A">8e3a958</text>
         
-        <text x="174" y="259" font-size="16" font-weight="400" fill="#FBF3EC">Started coding</text>
-        <text x="1244" y="259" text-anchor="end" font-size="14" font-weight="400" fill="#A98F8B">2024</text>
+        <text x="168" y="245" font-size="15.5" font-weight="400" fill="#FBF3EC">Started coding</text>
+        <text x="1244" y="245" text-anchor="end" font-size="14" font-weight="400" fill="#A98F8B">2024</text>
       </g>
     
   
