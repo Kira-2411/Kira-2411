@@ -11,73 +11,26 @@
     }
   
 
-    .branchLine {
-      stroke-dasharray: 150;
-      stroke-dashoffset: 0;
-      animation: drawBranch 13s ease-out infinite;
+    .cRow {
+      animation: rowWave 20s ease-in-out infinite;
     }
-    @keyframes drawBranch {
-      0%, 2% { stroke-dashoffset: 150; }
-      32%, 88% { stroke-dashoffset: 0; }
-      94%, 100% { stroke-dashoffset: 150; }
+    @keyframes rowWave {
+      0%, 100% { opacity: 1; transform: translateX(0); }
+      4% { opacity: 0.1; transform: translateX(-10px); }
+      11% { opacity: 1; transform: translateX(0); }
     }
-    
-
-      .cRow0 { animation: cRowAnim0 13s ease-out infinite; }
-      @keyframes cRowAnim0 {
-        0%, 3% { opacity: 0; transform: translateX(-12px); }
-        9%, 88% { opacity: 1; transform: translateX(0); }
-        94%, 100% { opacity: 0; transform: translateX(-12px); }
-      }
-      .cNode0 { animation: cNodeAnim0 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes cNodeAnim0 {
-        0%, 3% { opacity: 0; transform: scale(0); }
-        9%, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0; transform: scale(0); }
-      }
-    
-
-      .cRow1 { animation: cRowAnim1 13s ease-out infinite; }
-      @keyframes cRowAnim1 {
-        0%, 10.5% { opacity: 0; transform: translateX(-12px); }
-        16.5%, 88% { opacity: 1; transform: translateX(0); }
-        94%, 100% { opacity: 0; transform: translateX(-12px); }
-      }
-      .cNode1 { animation: cNodeAnim1 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes cNodeAnim1 {
-        0%, 10.5% { opacity: 0; transform: scale(0); }
-        16.5%, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0; transform: scale(0); }
-      }
-    
-
-      .cRow2 { animation: cRowAnim2 13s ease-out infinite; }
-      @keyframes cRowAnim2 {
-        0%, 18% { opacity: 0; transform: translateX(-12px); }
-        24%, 88% { opacity: 1; transform: translateX(0); }
-        94%, 100% { opacity: 0; transform: translateX(-12px); }
-      }
-      .cNode2 { animation: cNodeAnim2 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes cNodeAnim2 {
-        0%, 18% { opacity: 0; transform: scale(0); }
-        24%, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0; transform: scale(0); }
-      }
-    
-
-      .cRow3 { animation: cRowAnim3 13s ease-out infinite; }
-      @keyframes cRowAnim3 {
-        0%, 25.5% { opacity: 0; transform: translateX(-12px); }
-        31.5%, 88% { opacity: 1; transform: translateX(0); }
-        94%, 100% { opacity: 0; transform: translateX(-12px); }
-      }
-      .cNode3 { animation: cNodeAnim3 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes cNodeAnim3 {
-        0%, 25.5% { opacity: 0; transform: scale(0); }
-        31.5%, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0; transform: scale(0); }
-      }
-    
+    .cNode {
+      animation: nodeWave 20s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes nodeWave {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      4% { opacity: 0.2; transform: scale(0.3); }
+      10% { opacity: 1; transform: scale(1.22); }
+      14% { opacity: 1; transform: scale(1); }
+    }
+  
   ]]></style>
   <rect x="1" y="1" width="1278" height="296" rx="14" ry="14" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="1.5"/>
   
@@ -85,34 +38,34 @@
     <text x="36" y="42" font-size="14.5" font-weight="700" fill="#E1141A">$</text>
     <text x="52" y="42" font-size="14.5" font-weight="700" fill="#1E0B0C">git log --graph</text>
   
-    <line class="branchLine" x1="52" y1="90" x2="52" y2="240" stroke="#F08A80" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="52" y1="90" x2="52" y2="240" stroke="#F08A80" stroke-width="2.6" stroke-linecap="round"/>
     
-      <rect class="cNode0" x="45.5" y="83.5" width="13" height="13" rx="3" fill="#E1141A" stroke="#FBF3EC" stroke-width="2.5"/>
-      <g class="cRow0">
+      <rect class="cNode" style="animation-delay:2.8s" x="45.5" y="83.5" width="13" height="13" rx="3" fill="#E1141A" stroke="#FBF3EC" stroke-width="2.5"/>
+      <g class="cRow" style="animation-delay:2.8s">
         <text x="80" y="95" font-size="15" font-weight="700" fill="#E1141A">50ab4ee</text>
         <text x="168" y="95" font-size="14.5" font-weight="700" fill="#E1141A">(HEAD -&gt; main)</text>
         <text x="318" y="95" font-size="15.5" font-weight="700" fill="#1E0B0C">Building full-stack web apps</text>
         <text x="1244" y="95" text-anchor="end" font-size="14" font-weight="400" fill="#7A5E5A">today</text>
       </g>
     
-      <rect class="cNode1" x="45.5" y="133.5" width="13" height="13" rx="3" fill="#F08A80" stroke="#FBF3EC" stroke-width="2.5"/>
-      <g class="cRow1">
+      <rect class="cNode" style="animation-delay:3.48s" x="45.5" y="133.5" width="13" height="13" rx="3" fill="#F08A80" stroke="#FBF3EC" stroke-width="2.5"/>
+      <g class="cRow" style="animation-delay:3.48s">
         <text x="80" y="145" font-size="15" font-weight="700" fill="#E1141A">df83d51</text>
         
         <text x="168" y="145" font-size="15.5" font-weight="400" fill="#1E0B0C">Exploring AI agents</text>
         <text x="1244" y="145" text-anchor="end" font-size="14" font-weight="400" fill="#7A5E5A">this week</text>
       </g>
     
-      <rect class="cNode2" x="45.5" y="183.5" width="13" height="13" rx="3" fill="#F08A80" stroke="#FBF3EC" stroke-width="2.5"/>
-      <g class="cRow2">
+      <rect class="cNode" style="animation-delay:4.16s" x="45.5" y="183.5" width="13" height="13" rx="3" fill="#F08A80" stroke="#FBF3EC" stroke-width="2.5"/>
+      <g class="cRow" style="animation-delay:4.16s">
         <text x="80" y="195" font-size="15" font-weight="700" fill="#E1141A">766ece2</text>
         
         <text x="168" y="195" font-size="15.5" font-weight="400" fill="#1E0B0C">Shipped Akashi Cinema website</text>
         <text x="1244" y="195" text-anchor="end" font-size="14" font-weight="400" fill="#7A5E5A">last month</text>
       </g>
     
-      <rect class="cNode3" x="45.5" y="233.5" width="13" height="13" rx="3" fill="#F08A80" stroke="#FBF3EC" stroke-width="2.5"/>
-      <g class="cRow3">
+      <rect class="cNode" style="animation-delay:4.84s" x="45.5" y="233.5" width="13" height="13" rx="3" fill="#F08A80" stroke="#FBF3EC" stroke-width="2.5"/>
+      <g class="cRow" style="animation-delay:4.84s">
         <text x="80" y="245" font-size="15" font-weight="700" fill="#E1141A">8e3a958</text>
         
         <text x="168" y="245" font-size="15.5" font-weight="400" fill="#1E0B0C">Started coding</text>

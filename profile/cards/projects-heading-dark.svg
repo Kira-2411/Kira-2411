@@ -11,69 +11,17 @@
     }
   
 
-      .ph0 { animation: phPop0 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes phPop0 {
-        0%, 3% { opacity: 0.2; transform: scale(0.45); }
-        9%, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0.2; transform: scale(0.45); }
-      }
-    
-
-      .ph1 { animation: phPop1 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes phPop1 {
-        0%, 6% { opacity: 0.2; transform: scale(0.45); }
-        12%, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0.2; transform: scale(0.45); }
-      }
-    
-
-      .ph2 { animation: phPop2 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes phPop2 {
-        0%, 9% { opacity: 0.2; transform: scale(0.45); }
-        15%, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0.2; transform: scale(0.45); }
-      }
-    
-
-      .ph3 { animation: phPop3 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes phPop3 {
-        0%, 12% { opacity: 0.2; transform: scale(0.45); }
-        18%, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0.2; transform: scale(0.45); }
-      }
-    
-
-      .ph4 { animation: phPop4 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes phPop4 {
-        0%, 15% { opacity: 0.2; transform: scale(0.45); }
-        21%, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0.2; transform: scale(0.45); }
-      }
-    
-
-      .ph5 { animation: phPop5 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes phPop5 {
-        0%, 18% { opacity: 0.2; transform: scale(0.45); }
-        24%, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0.2; transform: scale(0.45); }
-      }
-    
-
-      .ph6 { animation: phPop6 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes phPop6 {
-        0%, 21% { opacity: 0.2; transform: scale(0.45); }
-        27%, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0.2; transform: scale(0.45); }
-      }
-    
-
-      .ph7 { animation: phPop7 13s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes phPop7 {
-        0%, 24% { opacity: 0.2; transform: scale(0.45); }
-        30%, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0.2; transform: scale(0.45); }
-      }
-    
+    .ph {
+      animation: phWave 20s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes phWave {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      5% { opacity: 0.2; transform: scale(0.45); }
+      12% { opacity: 1; transform: scale(1); }
+    }
+  
   ]]></style>
   <rect x="1" y="1" width="1278" height="58" rx="14" ry="14" fill="#140A0B" stroke="#2E1A1C" stroke-width="1.5"/>
   
@@ -81,6 +29,6 @@
     <text x="34" y="35" font-size="14.5" font-weight="700" fill="#E1141A">$</text>
     <text x="50" y="35" font-size="14.5" font-weight="700" fill="#FBF3EC">ls projects/</text>
   
-    <rect class="ph0" x="1118" y="24" width="11" height="11" rx="2.5" fill="#5A0D12"/><rect class="ph1" x="1134" y="24" width="11" height="11" rx="2.5" fill="#9A1218"/><rect class="ph2" x="1150" y="24" width="11" height="11" rx="2.5" fill="#E1141A"/><rect class="ph3" x="1166" y="24" width="11" height="11" rx="2.5" fill="#FF5A5E"/><rect class="ph4" x="1182" y="24" width="11" height="11" rx="2.5" fill="#5A0D12"/><rect class="ph5" x="1198" y="24" width="11" height="11" rx="2.5" fill="#9A1218"/><rect class="ph6" x="1214" y="24" width="11" height="11" rx="2.5" fill="#E1141A"/><rect class="ph7" x="1230" y="24" width="11" height="11" rx="2.5" fill="#FF5A5E"/>
+    <rect class="ph" style="animation-delay:14.6s" x="1118" y="24" width="11" height="11" rx="2.5" fill="#5A0D12"/><rect class="ph" style="animation-delay:14.82s" x="1134" y="24" width="11" height="11" rx="2.5" fill="#9A1218"/><rect class="ph" style="animation-delay:15.04s" x="1150" y="24" width="11" height="11" rx="2.5" fill="#E1141A"/><rect class="ph" style="animation-delay:15.26s" x="1166" y="24" width="11" height="11" rx="2.5" fill="#FF5A5E"/><rect class="ph" style="animation-delay:15.48s" x="1182" y="24" width="11" height="11" rx="2.5" fill="#5A0D12"/><rect class="ph" style="animation-delay:15.7s" x="1198" y="24" width="11" height="11" rx="2.5" fill="#9A1218"/><rect class="ph" style="animation-delay:15.92s" x="1214" y="24" width="11" height="11" rx="2.5" fill="#E1141A"/><rect class="ph" style="animation-delay:16.14s" x="1230" y="24" width="11" height="11" rx="2.5" fill="#FF5A5E"/>
   
 </svg>
