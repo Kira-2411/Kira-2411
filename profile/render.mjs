@@ -31,7 +31,22 @@ const FONT_700_PATH = path.join(
   'jetbrains-mono-latin-700-normal.woff2',
 );
 
-const LOOP_SEC = 13;
+const LOOP_SEC = 20;
+
+// Synchronized top-to-bottom page wave offsets (seconds within the 20s loop)
+// Footer finishes right around 20.0s so Header immediately begins the next wave!
+const WAVE = {
+  header: 0.0,
+  about: 2.8,
+  stack: 5.0,
+  stats: 8.1,
+  languages: 9.4,
+  streak: 11.8,
+  projectsHeading: 14.6,
+  projects: 15.0,
+  links: 16.6,
+  footer: 17.6,
+};
 
 // ---------------------------------------------------------------------------
 // Utilities
@@ -88,8 +103,8 @@ function formatMonthDay(isoDate) {
   return `${months[d.getUTCMonth()]} ${d.getUTCDate()}`;
 }
 
-function pct(n) {
-  return `${Number(n.toFixed(2))}%`;
+function sec(n) {
+  return `${Number(n.toFixed(2))}s`;
 }
 
 // ---------------------------------------------------------------------------
@@ -313,7 +328,6 @@ async function extractPortraitGrid(photoConfig) {
     pixels.push(row);
   }
 
-  // Estimate plain background color from bright upper border pixels
   const borderSamples = [];
   for (let x = 0; x < size; x++) {
     if (pixels[0][x].lum > 140) borderSamples.push(pixels[0][x]);
@@ -377,7 +391,6 @@ async function extractPortraitGrid(photoConfig) {
     }
   }
 
-  // Percentile contrast stretch on foreground pixels
   const fgLums = [];
   for (let y = 0; y < size; y++) {
     for (let x = 0; x < size; x++) {
@@ -630,9 +643,8 @@ function renderSampleBadge(x, y, theme) {
 
 // ---------------------------------------------------------------------------
 // 1. HEADER CARD (1280 x 420)
-//    - Seamless 40x40 portrait (no outer border box), diagonal shimmer wave
-//    - 5x7 pixel name starts as rich random contribution matrix, then sweeps
-//      left-to-right to reveal GIA BAO + soft luminous light sweep across name
+//    Continuous rolling wave: portrait & GIA BAO never go blank — a matrix
+//    shimmer wave sweeps across continuously while earlier letters are already back!
 // ---------------------------------------------------------------------------
 
 async function renderHeaderCard(config, portraitGrid, mode) {
@@ -640,17 +652,15 @@ async function renderHeaderCard(config, portraitGrid, mode) {
   const H = 420;
   const theme = config.colors[mode];
 
-  // High-contrast 7-shade accent ramps (flipped between light & dark so face always reads naturally)
   const lightShades = ['#6E060A', '#9A0B10', '#C40F15', '#E1141A', '#EC5D57', '#F29A90', '#F7C6BF'];
   const darkShades = ['#3B0A0D', '#5A0D12', '#821016', '#B31319', '#E1141A', '#FF5A5E', '#FFB3AE'];
   const portraitPalette = mode === 'light' ? lightShades : darkShades;
 
-  // Left: seamless 40x40 portrait (no outer frame box)
   const pX = 34;
   const pY = 30;
   const pPitch = 9;
   const pSize = 7.6;
-  const pBuckets = 26;
+  const pBands = 24;
 
   const portraitRects = [];
   for (let y = 0; y < 40; y++) {
@@ -664,21 +674,20 @@ async function renderHeaderCard(config, portraitGrid, mode) {
         );
       } else {
         const fill = portraitPalette[shade - 1];
-        const bucket = Math.min(pBuckets - 1, Math.floor(((y * 0.7 + x * 0.3) / 39) * pBuckets));
+        const band = Math.min(pBands - 1, Math.floor(((y * 0.65 + x * 0.35) / 39) * pBands));
         portraitRects.push(
-          `<rect class="p${bucket}" x="${rx}" y="${ry}" width="${pSize}" height="${pSize}" rx="1.7" fill="${fill}"/>`,
+          `<rect class="pw" style="animation-delay:${sec(WAVE.header + band * 0.135)}" x="${rx}" y="${ry}" width="${pSize}" height="${pSize}" rx="1.7" fill="${fill}"/>`,
         );
       }
     }
   }
 
-  // Right: 5x7 pixel font name on a contribution-graph matrix
   const bitmap = buildPixelNameBitmap(config.name);
   const nameCols = bitmap[0]?.length ?? 1;
   const padCols = 4;
   const padRows = 3;
   const totalCols = Math.max(41, nameCols + padCols * 2);
-  const totalRows = 7 + padRows * 2; // 13 rows
+  const totalRows = 7 + padRows * 2;
   const colOffset = Math.floor((totalCols - nameCols) / 2);
 
   const areaX = 434;
@@ -689,10 +698,8 @@ async function renderHeaderCard(config, portraitGrid, mode) {
   const gridW = totalCols * gPitch - 3.6;
   const gridStartX = areaX + Math.floor((areaW - gridW) / 2);
 
-  const rng = seededRng(`header-matrix:${config.username}:${config.name}`);
+  const rng = seededRng(`header-wave:${config.username}:${config.name}`);
   const gridRects = [];
-  const nameColsSet = new Set();
-  const bgColLevelKeys = new Set();
 
   for (let r = 0; r < totalRows; r++) {
     for (let c = 0; c < totalCols; c++) {
@@ -701,27 +708,22 @@ async function renderHeaderCard(config, portraitGrid, mode) {
       const isName = by >= 0 && by < 7 && bx >= 0 && bx < nameCols && bitmap[by][bx];
       const gx = (gridStartX + c * gPitch).toFixed(1);
       const gy = (areaY + r * gPitch).toFixed(1);
+      const colDelay = sec(WAVE.header + (c / totalCols) * 3.8);
 
-      // Rich random contribution matrix (levels 0..4) for dramatic opening like the video
       const rv = rng();
-      let initLevel = 0;
-      if (rv > 0.85) initLevel = 4;
-      else if (rv > 0.68) initLevel = 3;
-      else if (rv > 0.48) initLevel = 2;
-      else if (rv > 0.28) initLevel = 1;
+      let sparkLvl = 0;
+      if (rv > 0.84) sparkLvl = 3;
+      else if (rv > 0.64) sparkLvl = 2;
+      else if (rv > 0.42) sparkLvl = 1;
 
       if (isName) {
-        nameColsSet.add(c);
+        const litColor = mode === 'light' ? theme.squares[3] : theme.squares[4];
         gridRects.push(
-          `<rect class="nc${c}" x="${gx}" y="${gy}" width="${gSize.toFixed(1)}" height="${gSize.toFixed(1)}" rx="3" fill="${theme.squares[3]}"/>`,
+          `<rect class="nw" style="animation-delay:${colDelay}" x="${gx}" y="${gy}" width="${gSize.toFixed(1)}" height="${gSize.toFixed(1)}" rx="3" fill="${litColor}"/>`,
         );
-      } else if (initLevel > 0) {
-        // Bucket background columns into 15 sweep bands so the matrix clears left-to-right!
-        const band = Math.min(14, Math.floor((c / totalCols) * 15));
-        const key = `${band}_${initLevel}`;
-        bgColLevelKeys.add(key);
+      } else if (sparkLvl > 0) {
         gridRects.push(
-          `<rect class="bg_${key}" x="${gx}" y="${gy}" width="${gSize.toFixed(1)}" height="${gSize.toFixed(1)}" rx="3" fill="${theme.squares[0]}"/>`,
+          `<rect class="bw${sparkLvl}" style="animation-delay:${colDelay}" x="${gx}" y="${gy}" width="${gSize.toFixed(1)}" height="${gSize.toFixed(1)}" rx="3" fill="${theme.squares[0]}"/>`,
         );
       } else {
         gridRects.push(
@@ -731,74 +733,56 @@ async function renderHeaderCard(config, portraitGrid, mode) {
     }
   }
 
-  const cssParts = [];
-
-  // Portrait wave (0% -> 28% build, hold -> 88%, clear -> 95%)
-  for (let b = 0; b < pBuckets; b++) {
-    const start = 1.5 + (b / pBuckets) * 21;
-    const end = start + 5.5;
-    cssParts.push(`
-      .p${b} { animation: pPop${b} ${LOOP_SEC}s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes pPop${b} {
-        0%, ${pct(start)} { opacity: 0; transform: scale(0.35); }
-        ${pct(end)}, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0; transform: scale(0.35); }
-      }
-    `);
-  }
-
-  // Background contribution matrix: starts vibrant (0%..10%), clears left-to-right as name reveals!
-  for (const key of bgColLevelKeys) {
-    const [bandStr, lvlStr] = key.split('_');
-    const band = Number(bandStr);
-    const lvl = Number(lvlStr);
-    const initColor = theme.squares[lvl];
-    const clearStart = 9 + (band / 14) * 18;
-    const clearEnd = clearStart + 5;
-    cssParts.push(`
-      .bg_${key} { animation: bgClear_${key} ${LOOP_SEC}s ease-in-out infinite; }
-      @keyframes bgClear_${key} {
-        0%, ${pct(clearStart)} { fill: ${initColor}; }
-        ${pct(clearEnd)}, 88% { fill: ${theme.squares[0]}; }
-        94%, 100% { fill: ${initColor}; }
-      }
-    `);
-  }
-
-  // Name columns: start as part of matrix, light up column-by-column left-to-right, then soft light sweep
-  const minNameCol = Math.min(...nameColsSet);
-  const maxNameCol = Math.max(...nameColsSet);
-  const colSpan = Math.max(1, maxNameCol - minNameCol);
   const litColor = mode === 'light' ? theme.squares[3] : theme.squares[4];
   const sweepHighlight = mode === 'light' ? '#FF7578' : '#FFE3E1';
 
-  for (const c of nameColsSet) {
-    const norm = (c - minNameCol) / colSpan;
-    const litStart = 10 + norm * 20;
-    const litDone = litStart + 3.5;
-    const sweepPre = 44 + norm * 16;
-    const sweepPeak = sweepPre + 3;
-    const sweepPost = sweepPeak + 4.5;
-    cssParts.push(`
-      .nc${c} { animation: nameCol${c} ${LOOP_SEC}s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes nameCol${c} {
-        0%, ${pct(litStart)} { fill: ${theme.squares[1]}; transform: scale(0.85); }
-        ${pct(litDone)}, ${pct(sweepPre)} { fill: ${litColor}; transform: scale(1); }
-        ${pct(sweepPeak)} { fill: ${sweepHighlight}; transform: scale(1.13); }
-        ${pct(sweepPost)}, 88% { fill: ${litColor}; transform: scale(1); }
-        94%, 100% { fill: ${theme.squares[1]}; transform: scale(0.85); }
-      }
-    `);
-  }
-
-  cssParts.push(`
-    .metaFade { animation: metaIn ${LOOP_SEC}s ease-out infinite; }
-    @keyframes metaIn {
-      0%, 24% { opacity: 0; transform: translateY(6px); }
-      33%, 88% { opacity: 1; transform: translateY(0); }
-      94%, 100% { opacity: 0; transform: translateY(6px); }
+  const css = `
+    /* Portrait rolling ripple: briefly dips then pops right back while next bands ripple */
+    .pw {
+      animation: portraitWave ${LOOP_SEC}s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
     }
-  `);
+    @keyframes portraitWave {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      5% { opacity: 0.15; transform: scale(0.45); }
+      12% { opacity: 1; transform: scale(1.06); }
+      16% { opacity: 1; transform: scale(1); }
+    }
+
+    /* Name column wave: dips briefly into matrix then flares bright & returns immediately */
+    .nw {
+      animation: nameWave ${LOOP_SEC}s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes nameWave {
+      0%, 100% { fill: ${litColor}; opacity: 1; transform: scale(1); }
+      5% { fill: ${theme.squares[1]}; opacity: 0.35; transform: scale(0.72); }
+      11% { fill: ${sweepHighlight}; opacity: 1; transform: scale(1.14); }
+      17% { fill: ${litColor}; opacity: 1; transform: scale(1); }
+    }
+
+    /* Background contribution-graph spark wave chasing across columns */
+    .bw1 { animation: bgSpark1 ${LOOP_SEC}s ease-in-out infinite; }
+    @keyframes bgSpark1 {
+      0%, 100% { fill: ${theme.squares[0]}; }
+      6% { fill: ${theme.squares[1]}; }
+      15% { fill: ${theme.squares[0]}; }
+    }
+    .bw2 { animation: bgSpark2 ${LOOP_SEC}s ease-in-out infinite; }
+    @keyframes bgSpark2 {
+      0%, 100% { fill: ${theme.squares[0]}; }
+      6% { fill: ${theme.squares[2]}; }
+      15% { fill: ${theme.squares[0]}; }
+    }
+    .bw3 { animation: bgSpark3 ${LOOP_SEC}s ease-in-out infinite; }
+    @keyframes bgSpark3 {
+      0%, 100% { fill: ${theme.squares[0]}; }
+      6% { fill: ${theme.squares[3]}; }
+      15% { fill: ${theme.squares[0]}; }
+    }
+  `;
 
   const centerRightX = gridStartX + gridW / 2;
   const metaY = areaY + totalRows * gPitch + 44;
@@ -806,14 +790,9 @@ async function renderHeaderCard(config, portraitGrid, mode) {
   const textUsed = `${config.role}${subLine}`;
 
   const body = `
-    <!-- Seamless 40x40 portrait -->
     <g>${portraitRects.join('')}</g>
-
-    <!-- 5x7 Pixel Name Matrix -->
     <g>${gridRects.join('')}</g>
-
-    <!-- Clean centered Role & Location underneath -->
-    <g class="metaFade">
+    <g>
       <text x="${centerRightX}" y="${metaY}" text-anchor="middle" font-size="21" font-weight="700" fill="${theme.text}">${esc(config.role)}</text>
       <text x="${centerRightX}" y="${metaY + 30}" text-anchor="middle" font-size="14.5" font-weight="400" fill="${theme.secondary}">${esc(subLine)}</text>
     </g>
@@ -824,14 +803,14 @@ async function renderHeaderCard(config, portraitGrid, mode) {
     height: H,
     title: `${config.name} — ${config.role}, ${config.location}`,
     textUsed,
-    css: cssParts.join('\n'),
+    css,
     body,
     theme,
   });
 }
 
 // ---------------------------------------------------------------------------
-// 2. ABOUT CARD (1280 wide — $ git log --graph)
+// 2. ABOUT CARD (1280 wide — $ git log --graph, rolling top-to-bottom wave)
 // ---------------------------------------------------------------------------
 
 async function renderAboutCard(config, mode) {
@@ -845,22 +824,29 @@ async function renderAboutCard(config, mode) {
   const lineX = 52;
   const firstNodeY = topY + 16;
   const lastNodeY = topY + (commits.length - 1) * rowH + 16;
-  const lineLen = Math.max(1, lastNodeY - firstNodeY);
 
-  const cssParts = [
-    `
-    .branchLine {
-      stroke-dasharray: ${lineLen};
-      stroke-dashoffset: 0;
-      animation: drawBranch ${LOOP_SEC}s ease-out infinite;
+  // Each row briefly ripples out & right back in while the wave moves to the next row
+  const css = `
+    .cRow {
+      animation: rowWave ${LOOP_SEC}s ease-in-out infinite;
     }
-    @keyframes drawBranch {
-      0%, 2% { stroke-dashoffset: ${lineLen}; }
-      32%, 88% { stroke-dashoffset: 0; }
-      94%, 100% { stroke-dashoffset: ${lineLen}; }
+    @keyframes rowWave {
+      0%, 100% { opacity: 1; transform: translateX(0); }
+      4% { opacity: 0.1; transform: translateX(-10px); }
+      11% { opacity: 1; transform: translateX(0); }
     }
-    `,
-  ];
+    .cNode {
+      animation: nodeWave ${LOOP_SEC}s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes nodeWave {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      4% { opacity: 0.2; transform: scale(0.3); }
+      10% { opacity: 1; transform: scale(1.22); }
+      14% { opacity: 1; transform: scale(1); }
+    }
+  `;
 
   const rowsSvg = [];
   let textUsed = '$ git log --graph (HEAD -> main) ';
@@ -869,25 +855,9 @@ async function renderAboutCard(config, mode) {
     const hash = shortHash(`${item.message}|${item.date}`);
     const cy = topY + i * rowH + 16;
     const isHead = i === 0;
-    const start = 3 + i * 7.5;
-    const end = start + 6;
+    const delay = sec(WAVE.about + i * 0.68);
 
     textUsed += hash + item.message + item.date;
-
-    cssParts.push(`
-      .cRow${i} { animation: cRowAnim${i} ${LOOP_SEC}s ease-out infinite; }
-      @keyframes cRowAnim${i} {
-        0%, ${pct(start)} { opacity: 0; transform: translateX(-12px); }
-        ${pct(end)}, 88% { opacity: 1; transform: translateX(0); }
-        94%, 100% { opacity: 0; transform: translateX(-12px); }
-      }
-      .cNode${i} { animation: cNodeAnim${i} ${LOOP_SEC}s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes cNodeAnim${i} {
-        0%, ${pct(start)} { opacity: 0; transform: scale(0); }
-        ${pct(end)}, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0; transform: scale(0); }
-      }
-    `);
 
     const nodeFill = isHead ? theme.squares[3] : theme.squares[2];
     const headBadge = isHead
@@ -896,8 +866,8 @@ async function renderAboutCard(config, mode) {
     const msgX = isHead ? 318 : 168;
 
     rowsSvg.push(`
-      <rect class="cNode${i}" x="${lineX - 6.5}" y="${cy - 6.5}" width="13" height="13" rx="3" fill="${nodeFill}" stroke="${theme.card}" stroke-width="2.5"/>
-      <g class="cRow${i}">
+      <rect class="cNode" style="animation-delay:${delay}" x="${lineX - 6.5}" y="${cy - 6.5}" width="13" height="13" rx="3" fill="${nodeFill}" stroke="${theme.card}" stroke-width="2.5"/>
+      <g class="cRow" style="animation-delay:${delay}">
         <text x="80" y="${cy + 5}" font-size="15" font-weight="700" fill="${theme.squares[3]}">${esc(hash)}</text>
         ${headBadge}
         <text x="${msgX}" y="${cy + 5}" font-size="15.5" font-weight="${isHead ? '700' : '400'}" fill="${theme.text}">${esc(item.message)}</text>
@@ -908,7 +878,7 @@ async function renderAboutCard(config, mode) {
 
   const body = `
     ${renderTerminalPrompt(36, 42, 'git log --graph', theme)}
-    <line class="branchLine" x1="${lineX}" y1="${firstNodeY}" x2="${lineX}" y2="${lastNodeY}" stroke="${theme.squares[2]}" stroke-width="2.6" stroke-linecap="round"/>
+    <line x1="${lineX}" y1="${firstNodeY}" x2="${lineX}" y2="${lastNodeY}" stroke="${theme.squares[2]}" stroke-width="2.6" stroke-linecap="round"/>
     ${rowsSvg.join('')}
   `;
 
@@ -917,14 +887,14 @@ async function renderAboutCard(config, mode) {
     height: H,
     title: `About ${config.name} — git log --graph`,
     textUsed,
-    css: cssParts.join('\n'),
+    css,
     body,
     theme,
   });
 }
 
 // ---------------------------------------------------------------------------
-// 3. STACK CARD (1280 wide — $ ls stack/, 8 square tiles per row, crisp flip)
+// 3. STACK CARD (1280 wide — $ ls stack/, domino flip wave across tiles)
 // ---------------------------------------------------------------------------
 
 async function renderStackCard(config, mode) {
@@ -933,13 +903,26 @@ async function renderStackCard(config, mode) {
   const cols = 8;
   const padX = 34;
   const gap = 16;
-  const tileSize = Math.floor((W - padX * 2 - gap * (cols - 1)) / cols); // 137px
+  const tileSize = Math.floor((W - padX * 2 - gap * (cols - 1)) / cols);
   const rows = Math.max(1, Math.ceil(items.length / cols));
   const topY = 66;
   const H = topY + rows * tileSize + (rows - 1) * gap + 28;
   const theme = config.colors[mode];
 
-  const cssParts = [];
+  // Domino wave: each tile flips out & immediately flips back face-up while the wave moves on
+  const css = `
+    .tile {
+      animation: flipWave ${LOOP_SEC}s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes flipWave {
+      0%, 100% { opacity: 1; transform: scaleX(1); }
+      4.5% { opacity: 0.15; transform: scaleX(0.05); }
+      11% { opacity: 1; transform: scaleX(1); }
+    }
+  `;
+
   const tilesSvg = [];
   let textUsed = '$ ls stack/ ';
 
@@ -949,26 +932,14 @@ async function renderStackCard(config, mode) {
     const row = Math.floor(i / cols);
     const tx = padX + col * (tileSize + gap);
     const ty = topY + row * (tileSize + gap);
-
-    // Distinct sequential horizontal flip (2% -> 36%) so each tile visibly flips in one by one
-    const start = 2 + (i / Math.max(1, items.length)) * 28;
-    const end = start + 6;
-
-    cssParts.push(`
-      .tile${i} { animation: flipTile${i} ${LOOP_SEC}s cubic-bezier(0.22, 1, 0.36, 1) infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes flipTile${i} {
-        0%, ${pct(start)} { opacity: 0; transform: scaleX(0); }
-        ${pct(end)}, 88% { opacity: 1; transform: scaleX(1); }
-        94%, 100% { opacity: 0; transform: scaleX(0); }
-      }
-    `);
+    const delay = sec(WAVE.stack + i * 0.28);
 
     const iconSize = 42;
     const iconX = tx + Math.round((tileSize - iconSize) / 2);
     const iconY = ty + 28;
 
     tilesSvg.push(`
-      <g class="tile${i}">
+      <g class="tile" style="animation-delay:${delay}">
         <rect x="${tx}" y="${ty}" width="${tileSize}" height="${tileSize}" rx="10" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
         ${renderIcon(name, theme.text, iconX, iconY, iconSize)}
         <text x="${tx + tileSize / 2}" y="${ty + tileSize - 22}" text-anchor="middle" font-size="13" font-weight="400" fill="${theme.secondary}">${esc(name)}</text>
@@ -986,14 +957,14 @@ async function renderStackCard(config, mode) {
     height: H,
     title: `Tech Stack: ${items.join(', ')}`,
     textUsed,
-    css: cssParts.join('\n'),
+    css,
     body,
     theme,
   });
 }
 
 // ---------------------------------------------------------------------------
-// 4. STATS CARD (630 x 340 — $ git stats, dropping block towers)
+// 4. STATS CARD (630 x 340 — $ git stats, rolling wave drop across towers)
 // ---------------------------------------------------------------------------
 
 async function renderStatsCard(config, ghData, mode) {
@@ -1017,7 +988,25 @@ async function renderStatsCard(config, ghData, mode) {
   const colSpacing = 114;
   const startX = 51;
 
-  const cssParts = [];
+  const css = `
+    .sb {
+      animation: blockWave ${LOOP_SEC}s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    }
+    @keyframes blockWave {
+      0%, 100% { opacity: 1; transform: translateY(0); }
+      4% { opacity: 0.1; transform: translateY(-22px); }
+      11% { opacity: 1; transform: translateY(0); }
+    }
+    .sn {
+      animation: numWave ${LOOP_SEC}s ease-out infinite;
+    }
+    @keyframes numWave {
+      0%, 100% { opacity: 1; transform: translateY(0); }
+      4% { opacity: 0.25; transform: translateY(-6px); }
+      11% { opacity: 1; transform: translateY(0); }
+    }
+  `;
+
   const towersSvg = [];
   let textUsed = '$ git stats Sample data ';
 
@@ -1033,38 +1022,18 @@ async function renderStatsCard(config, ghData, mode) {
       const by = baseY - (b + 1) * (blockH + blockGap);
       const shadeIdx = Math.min(4, Math.max(1, Math.ceil(((b + 1) / maxBlocks) * 4)));
       const fill = theme.squares[shadeIdx];
-      const delay = 2 + colIdx * 3.8 + b * 1.3;
-      const done = delay + 4.5;
-      const cls = `sb_${colIdx}_${b}`;
-
-      cssParts.push(`
-        .${cls} { animation: drop_${colIdx}_${b} ${LOOP_SEC}s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-        @keyframes drop_${colIdx}_${b} {
-          0%, ${pct(delay)} { opacity: 0; transform: translateY(-38px); }
-          ${pct(done)}, 88% { opacity: 1; transform: translateY(0); }
-          94%, 100% { opacity: 0; transform: translateY(-20px); }
-        }
-      `);
+      const delay = sec(WAVE.stats + colIdx * 0.56 + b * 0.085);
 
       towersSvg.push(
-        `<rect class="${cls}" x="${cx}" y="${by}" width="${blockW}" height="${blockH}" rx="2.8" fill="${fill}"/>`,
+        `<rect class="sb" style="animation-delay:${delay}" x="${cx}" y="${by}" width="${blockW}" height="${blockH}" rx="2.8" fill="${fill}"/>`,
       );
     }
 
     const topBlockY = baseY - blocks * (blockH + blockGap) - 10;
-    const numStart = 2 + colIdx * 3.8 + blocks * 1.3;
-    const numDone = numStart + 4.5;
-    cssParts.push(`
-      .sn_${colIdx} { animation: numPop_${colIdx} ${LOOP_SEC}s ease-out infinite; }
-      @keyframes numPop_${colIdx} {
-        0%, ${pct(numStart)} { opacity: 0; transform: translateY(-8px); }
-        ${pct(numDone)}, 88% { opacity: 1; transform: translateY(0); }
-        94%, 100% { opacity: 0; transform: translateY(-8px); }
-      }
-    `);
+    const numDelay = sec(WAVE.stats + colIdx * 0.56 + blocks * 0.085);
 
     towersSvg.push(`
-      <text class="sn_${colIdx}" x="${cx + blockW / 2}" y="${topBlockY}" text-anchor="middle" font-size="17" font-weight="700" fill="${theme.text}">${esc(valStr)}</text>
+      <text class="sn" style="animation-delay:${numDelay}" x="${cx + blockW / 2}" y="${topBlockY}" text-anchor="middle" font-size="17" font-weight="700" fill="${theme.text}">${esc(valStr)}</text>
       <text x="${cx + blockW / 2}" y="${baseY + 22}" text-anchor="middle" font-size="12.5" font-weight="400" fill="${theme.secondary}">${esc(m.label)}</text>
     `);
   });
@@ -1080,14 +1049,14 @@ async function renderStatsCard(config, ghData, mode) {
     height: H,
     title: `GitHub Stats${ghData.isSample ? ' (Sample data)' : ''}`,
     textUsed,
-    css: cssParts.join('\n'),
+    css,
     body,
     theme,
   });
 }
 
 // ---------------------------------------------------------------------------
-// 5. LANGUAGES CARD (630 x 340 — $ cloc --languages, 10x10 1% grid + legend)
+// 5. LANGUAGES CARD (630 x 340 — $ cloc --languages, rolling wave through 10x10)
 // ---------------------------------------------------------------------------
 
 async function renderLanguagesCard(config, ghData, mode) {
@@ -1159,30 +1128,40 @@ async function renderLanguagesCard(config, ghData, mode) {
   const pitch = 23.5;
   const size = 19;
 
-  const cssParts = [];
-  const gridRects = [];
+  const css = `
+    .lg {
+      animation: langCellWave ${LOOP_SEC}s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes langCellWave {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      4% { opacity: 0.15; transform: scale(0.35); }
+      10% { opacity: 1; transform: scale(1.06); }
+      14% { opacity: 1; transform: scale(1); }
+    }
+    .ll {
+      animation: legendWave ${LOOP_SEC}s ease-in-out infinite;
+    }
+    @keyframes legendWave {
+      0%, 100% { opacity: 1; transform: translateX(0); }
+      4% { opacity: 0.35; transform: translateX(6px); }
+      11% { opacity: 1; transform: translateX(0); }
+    }
+  `;
 
+  const gridRects = [];
   for (let i = 0; i < 100; i++) {
     const r = Math.floor(i / 10);
     const c = i % 10;
     const x = gridX + c * pitch;
     const y = gridY + r * pitch;
     const fill = cellColors[i] ?? theme.squares[0];
-    const start = 2 + (i / 100) * 30;
-    const end = start + 4;
-
-    cssParts.push(`
-      .lg${i} { animation: lgPop${i} ${LOOP_SEC}s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes lgPop${i} {
-        0%, ${pct(start)} { opacity: 0.12; transform: scale(0.3); }
-        ${pct(end)}, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0.12; transform: scale(0.3); }
-      }
-    `);
+    const delay = sec(WAVE.languages + i * 0.036);
 
     gridRects.push(
       `<rect x="${x}" y="${y}" width="${size}" height="${size}" rx="3.2" fill="${theme.squares[0]}"/>`,
-      `<rect class="lg${i}" x="${x}" y="${y}" width="${size}" height="${size}" rx="3.2" fill="${fill}"/>`,
+      `<rect class="lg" style="animation-delay:${delay}" x="${x}" y="${y}" width="${size}" height="${size}" rx="3.2" fill="${fill}"/>`,
     );
   }
 
@@ -1198,19 +1177,8 @@ async function renderLanguagesCard(config, ghData, mode) {
     const pctStr = `${entry.pct}%`;
     textUsed += entry.name + pctStr;
 
-    const lStart = 8 + idx * 5;
-    const lEnd = lStart + 6;
-    cssParts.push(`
-      .ll${idx} { animation: llIn${idx} ${LOOP_SEC}s ease-out infinite; }
-      @keyframes llIn${idx} {
-        0%, ${pct(lStart)} { opacity: 0; transform: translateX(8px); }
-        ${pct(lEnd)}, 88% { opacity: 1; transform: translateX(0); }
-        94%, 100% { opacity: 0; transform: translateX(8px); }
-      }
-    `);
-
     legendSvg.push(`
-      <g class="ll${idx}">
+      <g class="ll" style="animation-delay:${sec(WAVE.languages + 0.5 + idx * 0.64)}">
         <rect x="${legendX}" y="${ly - 12}" width="15" height="15" rx="3.2" fill="${col}"/>
         <text x="${legendX + 25}" y="${ly + 1}" font-size="14.5" font-weight="700" fill="${theme.text}">${esc(entry.name)}</text>
         <text x="${W - 32}" y="${ly + 1}" text-anchor="end" font-size="14.5" font-weight="400" fill="${theme.secondary}">${esc(pctStr)}</text>
@@ -1235,18 +1203,8 @@ async function renderLanguagesCard(config, ghData, mode) {
         py += 30;
       }
       if (py > H - 52) return;
-      const pStart = 18 + idx * 4;
-      const pEnd = pStart + 6;
-      cssParts.push(`
-        .lm${idx} { animation: lmIn${idx} ${LOOP_SEC}s ease-out infinite; }
-        @keyframes lmIn${idx} {
-          0%, ${pct(pStart)} { opacity: 0; transform: translateY(5px); }
-          ${pct(pEnd)}, 88% { opacity: 1; transform: translateY(0); }
-          94%, 100% { opacity: 0; transform: translateY(5px); }
-        }
-      `);
       pills.push(`
-        <g class="lm${idx}">
+        <g class="ll" style="animation-delay:${sec(WAVE.languages + 2.3 + idx * 0.42)}">
           <rect x="${px}" y="${py}" width="${pw}" height="24" rx="5" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
           <rect x="${px + 8}" y="${py + 8.5}" width="7" height="7" rx="1.8" fill="${theme.squares[2]}"/>
           <text x="${px + 20}" y="${py + 16}" font-size="11.5" font-weight="400" fill="${theme.secondary}">${esc(m.name)}</text>
@@ -1276,14 +1234,14 @@ async function renderLanguagesCard(config, ghData, mode) {
     height: H,
     title: `Top Languages${ghData.isSample ? ' (Sample data)' : ''}`,
     textUsed,
-    css: cssParts.join('\n'),
+    css,
     body,
     theme,
   });
 }
 
 // ---------------------------------------------------------------------------
-// 6. STREAK CARD (1280 x 268 — $ git log --since="1 year ago")
+// 6. STREAK CARD (1280 x 268 — $ git log --since="1 year ago", rolling wave + streak trace)
 // ---------------------------------------------------------------------------
 
 async function renderStreakCard(config, ghData, mode) {
@@ -1311,47 +1269,36 @@ async function renderStreakCard(config, ghData, mode) {
 
   const longestIndexMap = new Map();
   (streaks.longest.orderedDates ?? []).forEach((dt, i) => longestIndexMap.set(dt, i));
-  const longestLen = Math.max(1, streaks.longest.count);
 
-  const cssParts = [];
+  const streakHighlight = mode === 'light' ? '#9A0B10' : '#FF5A5E';
+  const streakRing = mode === 'light' ? '#1E0B0C' : '#FBF3EC';
+
+  const css = `
+    .cw {
+      animation: calWave ${LOOP_SEC}s ease-in-out infinite;
+    }
+    @keyframes calWave {
+      0%, 100% { opacity: 1; }
+      4% { opacity: 0.18; }
+      11% { opacity: 1; }
+    }
+    .st {
+      animation: streakWave ${LOOP_SEC}s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes streakWave {
+      0%, 100% { opacity: 1; transform: scale(1); stroke-width: 1.2; }
+      4% { opacity: 0.35; transform: scale(0.75); stroke-width: 0; }
+      9% { opacity: 1; transform: scale(1.28); stroke-width: 1.8; }
+      15% { opacity: 1; transform: scale(1); stroke-width: 1.2; }
+    }
+  `;
+
   const monthLabels = [];
   const graphRects = [];
   let lastMonth = -1;
   let lastMonthWeek = -10;
-
-  // Phase 1 (2% -> 18%): full year sweeps in left-to-right
-  const wBuckets = 18;
-  for (let b = 0; b < wBuckets; b++) {
-    const start = 2 + (b / wBuckets) * 14;
-    const end = start + 4;
-    cssParts.push(`
-      .cw${b} { animation: cwPop${b} ${LOOP_SEC}s ease-out infinite; }
-      @keyframes cwPop${b} {
-        0%, ${pct(start)} { opacity: 0.12; }
-        ${pct(end)}, 88% { opacity: 1; }
-        94%, 100% { opacity: 0.12; }
-      }
-    `);
-  }
-
-  // Phase 2 (19% -> 40%): longest streak lights up one day at a time
-  const streakHighlight = mode === 'light' ? '#9A0B10' : '#FF5A5E';
-  const streakRing = mode === 'light' ? '#1E0B0C' : '#FBF3EC';
-
-  for (let i = 0; i < longestLen; i++) {
-    const litAt = 19 + (i / longestLen) * 20;
-    const litDone = litAt + 2.8;
-    cssParts.push(`
-      .st${i} { animation: stLit${i} ${LOOP_SEC}s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes stLit${i} {
-        0%, 16% { opacity: 0.2; transform: scale(0.8); stroke-width: 0; }
-        ${pct(litAt)} { opacity: 0.45; transform: scale(0.9); stroke-width: 0; }
-        ${pct(litDone)} { opacity: 1; transform: scale(1.24); fill: ${streakHighlight}; stroke: ${streakRing}; stroke-width: 1.5; }
-        ${pct(Math.min(87, litDone + 4))}, 88% { opacity: 1; transform: scale(1); fill: ${streakHighlight}; stroke: ${streakRing}; stroke-width: 1.2; }
-        94%, 100% { opacity: 0.2; transform: scale(0.8); stroke-width: 0; }
-      }
-    `);
-  }
 
   weeks.forEach((week, wIdx) => {
     const days = week.contributionDays ?? [];
@@ -1373,13 +1320,14 @@ async function renderStreakCard(config, ghData, mode) {
       const streakIdx = longestIndexMap.get(day.date);
 
       if (streakIdx !== undefined) {
+        const sDelay = sec(WAVE.streak + 1.8 + streakIdx * 0.15);
         graphRects.push(
-          `<rect class="st${streakIdx}" x="${x}" y="${y}" width="${size}" height="${size}" rx="2.5" fill="${streakHighlight}" stroke="${streakRing}" stroke-width="1.2"/>`,
+          `<rect class="st" style="animation-delay:${sDelay}" x="${x}" y="${y}" width="${size}" height="${size}" rx="2.5" fill="${streakHighlight}" stroke="${streakRing}" stroke-width="1.2"/>`,
         );
       } else if (lvl > 0) {
-        const bucket = Math.min(wBuckets - 1, Math.floor((wIdx / Math.max(1, weeks.length)) * wBuckets));
+        const wDelay = sec(WAVE.streak + (wIdx / Math.max(1, weeks.length)) * 2.8);
         graphRects.push(
-          `<rect class="cw${bucket}" x="${x}" y="${y}" width="${size}" height="${size}" rx="2.5" fill="${theme.squares[lvl]}"/>`,
+          `<rect class="cw" style="animation-delay:${wDelay}" x="${x}" y="${y}" width="${size}" height="${size}" rx="2.5" fill="${theme.squares[lvl]}"/>`,
         );
       } else {
         graphRects.push(
@@ -1389,7 +1337,6 @@ async function renderStreakCard(config, ghData, mode) {
     }
   });
 
-  // Flat clean right stats column (matching video)
   const panelX = 910;
   const totalStr = formatNumber(totalContribs);
   const totalRange = `${formatShortDate(streaks.firstDate)} – ${formatShortDate(streaks.lastDate)}`;
@@ -1433,7 +1380,6 @@ async function renderStreakCard(config, ghData, mode) {
 
     <line x1="${panelX - 24}" y1="68" x2="${panelX - 24}" y2="${H - 26}" stroke="${theme.border}" stroke-width="1"/>
 
-    <!-- Flat vertical stats -->
     <text x="${panelX}" y="94" font-size="28" font-weight="700" fill="${theme.text}">${esc(totalStr)}</text>
     <text x="${panelX}" y="113" font-size="11.5" fill="${theme.secondary}">total contributions · ${esc(totalRange)}</text>
 
@@ -1449,14 +1395,14 @@ async function renderStreakCard(config, ghData, mode) {
     height: H,
     title: `Contribution Streak${ghData.isSample ? ' (Sample data)' : ''}`,
     textUsed,
-    css: cssParts.join('\n'),
+    css,
     body,
     theme,
   });
 }
 
 // ---------------------------------------------------------------------------
-// 7. PROJECTS HEADING ($ ls projects/) & PROJECT CARDS
+// 7. PROJECTS HEADING ($ ls projects/) & PROJECT CARDS (rolling wave)
 // ---------------------------------------------------------------------------
 
 async function renderProjectsHeadingCard(config, mode) {
@@ -1465,21 +1411,25 @@ async function renderProjectsHeadingCard(config, mode) {
   const theme = config.colors[mode];
   const textUsed = '$ ls projects/';
 
-  const cssParts = [];
+  const css = `
+    .ph {
+      animation: phWave ${LOOP_SEC}s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes phWave {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      5% { opacity: 0.2; transform: scale(0.45); }
+      12% { opacity: 1; transform: scale(1); }
+    }
+  `;
+
   const dots = [];
   for (let i = 0; i < 8; i++) {
-    const start = 3 + i * 3;
-    const end = start + 6;
-    cssParts.push(`
-      .ph${i} { animation: phPop${i} ${LOOP_SEC}s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-      @keyframes phPop${i} {
-        0%, ${pct(start)} { opacity: 0.2; transform: scale(0.45); }
-        ${pct(end)}, 88% { opacity: 1; transform: scale(1); }
-        94%, 100% { opacity: 0.2; transform: scale(0.45); }
-      }
-    `);
     const shade = theme.squares[Math.min(4, Math.max(1, (i % 4) + 1))];
-    dots.push(`<rect class="ph${i}" x="${W - 34 - (8 - i) * 16}" y="24" width="11" height="11" rx="2.5" fill="${shade}"/>`);
+    dots.push(
+      `<rect class="ph" style="animation-delay:${sec(WAVE.projectsHeading + i * 0.22)}" x="${W - 34 - (8 - i) * 16}" y="24" width="11" height="11" rx="2.5" fill="${shade}"/>`,
+    );
   }
 
   const body = `
@@ -1492,7 +1442,7 @@ async function renderProjectsHeadingCard(config, mode) {
     height: H,
     title: 'Projects',
     textUsed,
-    css: cssParts.join('\n'),
+    css,
     body,
     theme,
   });
@@ -1507,30 +1457,27 @@ async function renderProjectCard(config, project, fullWidth, mode) {
   const tags = project.tags ?? [];
   let textUsed = `${project.name} ${project.description} ${project.language} ${tags.join(' ')} ->`;
 
-  const cssParts = [
-    `
-    .pTitle { animation: pReveal1 ${LOOP_SEC}s ease-out infinite; }
-    @keyframes pReveal1 {
-      0%, 4% { opacity: 0; transform: translateY(6px); }
-      12%, 88% { opacity: 1; transform: translateY(0); }
-      94%, 100% { opacity: 0; transform: translateY(6px); }
+  const css = `
+    .pwItem {
+      animation: pWave ${LOOP_SEC}s ease-in-out infinite;
     }
-    .pDesc { animation: pReveal2 ${LOOP_SEC}s ease-out infinite; }
-    @keyframes pReveal2 {
-      0%, 9% { opacity: 0; transform: translateY(6px); }
-      17%, 88% { opacity: 1; transform: translateY(0); }
-      94%, 100% { opacity: 0; transform: translateY(6px); }
+    @keyframes pWave {
+      0%, 100% { opacity: 1; transform: translateY(0); }
+      4% { opacity: 0.22; transform: translateY(5px); }
+      11% { opacity: 1; transform: translateY(0); }
     }
-    .pLang { animation: pReveal3 ${LOOP_SEC}s ease-out infinite; }
-    @keyframes pReveal3 {
-      0%, 22% { opacity: 0; transform: translateY(5px); }
-      30%, 88% { opacity: 1; transform: translateY(0); }
-      94%, 100% { opacity: 0; transform: translateY(5px); }
+    .pm {
+      animation: pmWave ${LOOP_SEC}s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
     }
-    `,
-  ];
+    @keyframes pmWave {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      4.5% { opacity: 0.2; transform: scale(0.45); }
+      11% { opacity: 1; transform: scale(1); }
+    }
+  `;
 
-  // Subtle decorative pixel mosaic on full-width project card
   let mosaicSvg = '';
   if (fullWidth) {
     const rng = seededRng(`project-mosaic:${project.name}`);
@@ -1545,28 +1492,15 @@ async function renderProjectCard(config, project, fullWidth, mode) {
       for (let c = 0; c < mCols; c++) {
         const rv = rng();
         const lvl = rv > 0.82 ? 3 : rv > 0.62 ? 2 : rv > 0.42 ? 1 : 0;
-        const bucket = (r + c) % 12;
+        const delay = sec(WAVE.projects + ((r + c) / (mRows + mCols)) * 2.2);
         rects.push(
-          `<rect class="pm${bucket}" x="${mStartX + c * mPitch}" y="${mStartY + r * mPitch}" width="${mSize}" height="${mSize}" rx="2.5" fill="${theme.squares[lvl]}"/>`,
+          `<rect class="pm" style="animation-delay:${delay}" x="${mStartX + c * mPitch}" y="${mStartY + r * mPitch}" width="${mSize}" height="${mSize}" rx="2.5" fill="${theme.squares[lvl]}"/>`,
         );
       }
-    }
-    for (let b = 0; b < 12; b++) {
-      const start = 4 + b * 2.2;
-      const end = start + 5.5;
-      cssParts.push(`
-        .pm${b} { animation: pmPop${b} ${LOOP_SEC}s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-        @keyframes pmPop${b} {
-          0%, ${pct(start)} { opacity: 0.18; transform: scale(0.45); }
-          ${pct(end)}, 88% { opacity: 1; transform: scale(1); }
-          94%, 100% { opacity: 0.18; transform: scale(0.45); }
-        }
-      `);
     }
     mosaicSvg = `<g>${rects.join('')}</g>`;
   }
 
-  // Tags row (middle) + language dot at bottom (matching video layout)
   let curX = padX;
   const tagY = H - 78;
   const maxTagRight = fullWidth ? W - 280 : W - padX;
@@ -1575,18 +1509,8 @@ async function renderProjectCard(config, project, fullWidth, mode) {
   tags.forEach((tag, idx) => {
     const tw = Math.max(54, tag.length * 8 + 20);
     if (curX + tw > maxTagRight) return;
-    const start = 14 + idx * 3;
-    const end = start + 5.5;
-    cssParts.push(`
-      .pt${idx} { animation: ptIn${idx} ${LOOP_SEC}s ease-out infinite; }
-      @keyframes ptIn${idx} {
-        0%, ${pct(start)} { opacity: 0; transform: translateY(5px); }
-        ${pct(end)}, 88% { opacity: 1; transform: translateY(0); }
-        94%, 100% { opacity: 0; transform: translateY(5px); }
-      }
-    `);
     tagSvgs.push(`
-      <g class="pt${idx}">
+      <g class="pwItem" style="animation-delay:${sec(WAVE.projects + 0.72 + idx * 0.28)}">
         <rect x="${curX}" y="${tagY}" width="${tw}" height="24" rx="5" fill="${theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
         <text x="${curX + tw / 2}" y="${tagY + 16}" text-anchor="middle" font-size="11.5" font-weight="400" fill="${theme.secondary}">${esc(tag)}</text>
       </g>
@@ -1595,17 +1519,17 @@ async function renderProjectCard(config, project, fullWidth, mode) {
   });
 
   const body = `
-    <g class="pTitle">
+    <g class="pwItem" style="animation-delay:${sec(WAVE.projects)}">
       <rect x="${padX}" y="30" width="14" height="14" rx="3" fill="${theme.squares[3]}"/>
       <text x="${padX + 24}" y="43" font-size="20" font-weight="700" fill="${theme.text}">${esc(project.name)}</text>
       ${!fullWidth ? `<text x="${W - padX}" y="43" text-anchor="end" font-size="15" font-weight="700" fill="${theme.squares[3]}">-&gt;</text>` : ''}
     </g>
 
-    <text class="pDesc" x="${padX}" y="76" font-size="14.5" font-weight="400" fill="${theme.secondary}">${esc(project.description)}</text>
+    <text class="pwItem" style="animation-delay:${sec(WAVE.projects + 0.4)}" x="${padX}" y="76" font-size="14.5" font-weight="400" fill="${theme.secondary}">${esc(project.description)}</text>
 
     ${tagSvgs.join('')}
 
-    <g class="pLang">
+    <g class="pwItem" style="animation-delay:${sec(WAVE.projects + 0.92 + tags.length * 0.28)}">
       <rect x="${padX}" y="${H - 36}" width="10" height="10" rx="2.5" fill="${theme.squares[3]}"/>
       <text x="${padX + 18}" y="${H - 27}" font-size="13" font-weight="700" fill="${theme.text}">${esc(project.language)}</text>
     </g>
@@ -1618,14 +1542,14 @@ async function renderProjectCard(config, project, fullWidth, mode) {
     height: H,
     title: `${project.name} — ${project.description}`,
     textUsed,
-    css: cssParts.join('\n'),
+    css,
     body,
     theme,
   });
 }
 
 // ---------------------------------------------------------------------------
-// 8. LINK BUTTON CARDS (305 x 78 — clean centered logo + name like video)
+// 8. LINK BUTTON CARDS (305 x 78 — gentle rolling wave across the 4 buttons)
 // ---------------------------------------------------------------------------
 
 async function renderLinkCard(config, link, index, mode) {
@@ -1634,19 +1558,19 @@ async function renderLinkCard(config, link, index, mode) {
   const theme = config.colors[mode];
   const textUsed = link.name;
 
-  const start = 4 + index * 5;
-  const end = start + 7;
-
   const css = `
-    .lnk { animation: lnkPop ${LOOP_SEC}s ease-out infinite; transform-box: fill-box; transform-origin: center; }
-    @keyframes lnkPop {
-      0%, ${pct(start)} { opacity: 0.25; transform: scale(0.92); }
-      ${pct(end)}, 88% { opacity: 1; transform: scale(1); }
-      94%, 100% { opacity: 0.25; transform: scale(0.92); }
+    .lnk {
+      animation: lnkWave ${LOOP_SEC}s ease-in-out infinite;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+    @keyframes lnkWave {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      5% { opacity: 0.35; transform: scale(0.9); }
+      12% { opacity: 1; transform: scale(1); }
     }
   `;
 
-  // Center icon + label cleanly inside the 305px button
   const approxTextW = link.name.length * 10;
   const iconSize = 24;
   const gap = 12;
@@ -1654,7 +1578,7 @@ async function renderLinkCard(config, link, index, mode) {
   const startX = Math.round((W - totalW) / 2);
 
   const body = `
-    <g class="lnk">
+    <g class="lnk" style="animation-delay:${sec(WAVE.links + index * 0.48)}">
       ${renderIcon(link.icon || link.name, theme.squares[3], startX, Math.round((H - iconSize) / 2), iconSize)}
       <text x="${startX + iconSize + gap}" y="${Math.round(H / 2) + 6}" font-size="16" font-weight="700" fill="${theme.text}">${esc(link.name)}</text>
     </g>
@@ -1672,7 +1596,7 @@ async function renderLinkCard(config, link, index, mode) {
 }
 
 // ---------------------------------------------------------------------------
-// 9. FOOTER CARD (1280 x 122 — $ git push origin main + square progress bar + Everything up-to-date)
+// 9. FOOTER CARD (1280 x 122 — rolling progress wave, never blank)
 // ---------------------------------------------------------------------------
 
 async function renderFooterCard(config, mode) {
@@ -1686,44 +1610,51 @@ async function renderFooterCard(config, mode) {
   const pitch = 23.4;
   const size = 17.5;
 
-  const cssParts = [];
-  const barRects = [];
+  const css = `
+    .fb2 { animation: fbWave2 ${LOOP_SEC}s ease-in-out infinite; }
+    @keyframes fbWave2 {
+      0%, 100% { fill: ${theme.squares[2]}; }
+      4% { fill: ${theme.squares[0]}; }
+      11% { fill: ${theme.squares[2]}; }
+    }
+    .fb3 { animation: fbWave3 ${LOOP_SEC}s ease-in-out infinite; }
+    @keyframes fbWave3 {
+      0%, 100% { fill: ${theme.squares[3]}; }
+      4% { fill: ${theme.squares[0]}; }
+      11% { fill: ${theme.squares[3]}; }
+    }
+    .fb4 { animation: fbWave4 ${LOOP_SEC}s ease-in-out infinite; }
+    @keyframes fbWave4 {
+      0%, 100% { fill: ${theme.squares[4]}; }
+      4% { fill: ${theme.squares[0]}; }
+      11% { fill: ${theme.squares[4]}; }
+    }
+    .utd {
+      animation: utdWave ${LOOP_SEC}s ease-in-out infinite;
+    }
+    @keyframes utdWave {
+      0%, 100% { opacity: 1; }
+      5% { opacity: 0.35; }
+      12% { opacity: 1; }
+    }
+  `;
 
+  const barRects = [];
   for (let i = 0; i < barCount; i++) {
     const bx = (startX + i * pitch).toFixed(1);
-    const start = 4 + (i / barCount) * 28;
-    const end = start + 3;
-    const shade = theme.squares[i >= barCount - 6 ? 4 : i >= barCount - 18 ? 3 : 2];
-
-    cssParts.push(`
-      .fb${i} { animation: fbFill${i} ${LOOP_SEC}s ease-out infinite; }
-      @keyframes fbFill${i} {
-        0%, ${pct(start)} { fill: ${theme.squares[0]}; }
-        ${pct(end)}, 88% { fill: ${shade}; }
-        94%, 100% { fill: ${theme.squares[0]}; }
-      }
-    `);
-
+    const delay = sec(WAVE.footer + i * 0.044);
+    const lvl = i >= barCount - 6 ? 4 : i >= barCount - 18 ? 3 : 2;
     barRects.push(
-      `<rect class="fb${i}" x="${bx}" y="${barY}" width="${size}" height="${size}" rx="3" fill="${shade}"/>`,
+      `<rect class="fb${lvl}" style="animation-delay:${delay}" x="${bx}" y="${barY}" width="${size}" height="${size}" rx="3" fill="${theme.squares[lvl]}"/>`,
     );
   }
-
-  cssParts.push(`
-    .upToDate { animation: utdIn ${LOOP_SEC}s ease-out infinite; }
-    @keyframes utdIn {
-      0%, 33% { opacity: 0; transform: translateY(4px); }
-      39%, 88% { opacity: 1; transform: translateY(0); }
-      94%, 100% { opacity: 0; transform: translateY(4px); }
-    }
-  `);
 
   const textUsed = '$ git push origin main Everything up-to-date ';
 
   const body = `
     ${renderTerminalPrompt(34, 38, 'git push origin main', theme)}
     <g>${barRects.join('')}</g>
-    <text class="upToDate" x="34" y="99" font-size="13.5" font-weight="400" fill="${theme.secondary}">Everything up-to-date</text>
+    <text class="utd" style="animation-delay:${sec(WAVE.footer + barCount * 0.044)}" x="34" y="99" font-size="13.5" font-weight="400" fill="${theme.secondary}">Everything up-to-date</text>
   `;
 
   return wrapSvg({
@@ -1731,7 +1662,7 @@ async function renderFooterCard(config, mode) {
     height: H,
     title: 'git push origin main — Everything up-to-date',
     textUsed,
-    css: cssParts.join('\n'),
+    css,
     body,
     theme,
   });
