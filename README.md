@@ -37,9 +37,9 @@
 
 <p align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=f86927e" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=50716b6" />
-  <img alt="Kira-2411 GitHub contribution streak" src="profile/cards/streak-light.svg?v=50716b6" width="100%" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/streak-dark.svg?v=98c719e" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak-light.svg?v=0482345" />
+  <img alt="Kira-2411 GitHub contribution streak" src="profile/cards/streak-light.svg?v=0482345" width="100%" />
 </picture>
 </p>
 
